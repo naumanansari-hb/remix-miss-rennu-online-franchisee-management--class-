@@ -1,0 +1,51 @@
+[
+  {
+    "key": "centreName",
+    "label": "Centre Name",
+    "visible": true,
+    "sortable": true,
+    "width": "180px"
+  },
+  {
+    "key": "password",
+    "label": "Password",
+    "visible": true,
+    "sortable": false,
+    "width": "150px"
+  },
+  {
+    "key": "level",
+    "label": "Level",
+    "visible": true,
+    "sortable": false,
+    "width": "320px"
+  },
+  {
+    "key": "email",
+    "label": "Email",
+    "visible": true,
+    "sortable": true,
+    "width": "210px"
+  },
+  {
+    "key": "phoneNumber",
+    "label": "Phone Number",
+    "visible": true,
+    "sortable": true,
+    "width": "130px"
+  },
+  {
+    "key": "ipAddress",
+    "label": "IP Address",
+    "visible": true,
+    "sortable": true,
+    "width": "120px"
+  },
+  {
+    "key": "status",
+    "label": "Status",
+    "visible": true,
+    "sortable": true,
+    "width": "80px"
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "a5d26ccb-4456-479d-9720-2992a309286b",
+    "name": "Infant and Toddler",
+    "seqNo": 1,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.601Z"
+  },
+  {
+    "id": "21d09482-47e3-4024-9e0e-cf7fd7d54758",
+    "name": "Early Preschool",
+    "seqNo": 2,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.603Z"
+  },
+  {
+    "id": "e0c21942-590a-4bff-a3b9-4b83700f0153",
+    "name": "Preschool",
+    "seqNo": 3,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.604Z"
+  },
+  {
+    "id": "78f1e785-b026-4996-88b9-c8bed3f9ca36",
+    "name": "Pre-Kindergarten",
+    "seqNo": 4,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.605Z"
+  },
+  {
+    "id": "4eaf708e-f454-4918-be35-bf21f290e24f",
+    "name": "After School Level 1",
+    "seqNo": 5,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.607Z"
+  },
+  {
+    "id": "ada29e09-e6c2-4739-b50d-6134d625ea0d",
+    "name": "After School Level 2",
+    "seqNo": 6,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.609Z"
+  },
+  {
+    "id": "cb9e3945-7f8b-43fd-b6cc-6cbafd3e3431",
+    "name": "After School Level 3",
+    "seqNo": 7,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.609Z"
+  }
+]

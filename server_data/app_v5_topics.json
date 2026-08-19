@@ -1,0 +1,1827 @@
+[
+  {
+    "id": "3c22b29b-9105-4996-83d2-57ee6cbd2bf4",
+    "name": "My Phonics Fritter Series of Lessons",
+    "levelIds": [
+      "a5d26ccb-4456-479d-9720-2992a309286b",
+      "21d09482-47e3-4024-9e0e-cf7fd7d54758"
+    ],
+    "levelNames": [
+      "Infant and Toddler",
+      "Early Preschool"
+    ],
+    "subjectIds": [
+      "d4a38037-319b-4404-8680-4b10d2f6937a",
+      "382b9098-9396-4895-adf2-4581b9c54e68"
+    ],
+    "subjectNames": [
+      "Phonics for Infants & Toddlers",
+      "Phonics for Early Preschool"
+    ],
+    "seqNo": 1,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.603Z"
+  },
+  {
+    "id": "ba9d39f2-9845-4f72-9d6d-0f59a33c90d4",
+    "name": "Infant Toddler Developmental Class Activities",
+    "levelIds": [
+      "a5d26ccb-4456-479d-9720-2992a309286b"
+    ],
+    "levelNames": [
+      "Infant and Toddler"
+    ],
+    "subjectIds": [
+      "ac2f8d75-f874-478b-b089-460b32f93efa"
+    ],
+    "subjectNames": [
+      "Infant Toddler Developmental Activities"
+    ],
+    "seqNo": 2,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.603Z"
+  },
+  {
+    "id": "d4502da6-f3fd-4c39-a846-195f884b76d9",
+    "name": "Infant Toddler Developmental Milestone Charts",
+    "levelIds": [
+      "a5d26ccb-4456-479d-9720-2992a309286b"
+    ],
+    "levelNames": [
+      "Infant and Toddler"
+    ],
+    "subjectIds": [
+      "ac2f8d75-f874-478b-b089-460b32f93efa"
+    ],
+    "subjectNames": [
+      "Infant Toddler Developmental Activities"
+    ],
+    "seqNo": 3,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.603Z"
+  },
+  {
+    "id": "675730b9-ee3c-4d1d-9dae-283301f091e9",
+    "name": "Yearly Teaching Schedules - Infant & Toddler",
+    "levelIds": [
+      "a5d26ccb-4456-479d-9720-2992a309286b"
+    ],
+    "levelNames": [
+      "Infant and Toddler"
+    ],
+    "subjectIds": [
+      "cca662a6-18ef-4b64-be20-9acdc79486d9"
+    ],
+    "subjectNames": [
+      "Yearly Teaching Schedules Infants & Toddlers"
+    ],
+    "seqNo": 4,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.604Z"
+  },
+  {
+    "id": "80a1bce2-1e2c-4694-b3ed-cd5ca97c1b51",
+    "name": "Storytime With Miss Rennu - Early Preschool Level",
+    "levelIds": [
+      "21d09482-47e3-4024-9e0e-cf7fd7d54758"
+    ],
+    "levelNames": [
+      "Early Preschool"
+    ],
+    "subjectIds": [
+      "b240af84-874b-4ce5-bd27-8eeb3e638cc8"
+    ],
+    "subjectNames": [
+      "Storytime for Early Preschool"
+    ],
+    "seqNo": 5,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.604Z"
+  },
+  {
+    "id": "456e599e-2589-484e-a963-46b47a6dab00",
+    "name": "Miss Rennu's Early Preschool Biweekly Lesson Series",
+    "levelIds": [
+      "21d09482-47e3-4024-9e0e-cf7fd7d54758"
+    ],
+    "levelNames": [
+      "Early Preschool"
+    ],
+    "subjectIds": [
+      "e50618b0-1f6b-4b93-8691-ff48ad51f6b7"
+    ],
+    "subjectNames": [
+      "Miss Rennu's Early Preschool Lessons"
+    ],
+    "seqNo": 6,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.604Z"
+  },
+  {
+    "id": "0c4db490-c2df-4102-af54-bc5454bf73f7",
+    "name": "Yoga Recipes for Early Preschool",
+    "levelIds": [
+      "21d09482-47e3-4024-9e0e-cf7fd7d54758"
+    ],
+    "levelNames": [
+      "Early Preschool"
+    ],
+    "subjectIds": [
+      "14149ac7-d9fd-461e-8cb6-140503b9619b"
+    ],
+    "subjectNames": [
+      "Miss Rennu's ABC's of Yoga Recipes - Early Preschool"
+    ],
+    "seqNo": 7,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.604Z"
+  },
+  {
+    "id": "9828a86a-0d8f-47a8-b45c-ecc62270f187",
+    "name": "Count With Miss Rennu - Series 2 - Numbers 20-100",
+    "levelIds": [
+      "21d09482-47e3-4024-9e0e-cf7fd7d54758"
+    ],
+    "levelNames": [
+      "Early Preschool"
+    ],
+    "subjectIds": [
+      "9ed11938-b20a-4fcc-95ed-6a4a37f89198"
+    ],
+    "subjectNames": [
+      "Math & Counting 20-100 for Early Preschool"
+    ],
+    "seqNo": 8,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.604Z"
+  },
+  {
+    "id": "564b9e76-39aa-444d-b47f-bf64a7c3e94f",
+    "name": "Scissor Cutting Practice Skills",
+    "levelIds": [
+      "21d09482-47e3-4024-9e0e-cf7fd7d54758"
+    ],
+    "levelNames": [
+      "Early Preschool"
+    ],
+    "subjectIds": [
+      "ab900127-e0e7-4559-a0c8-7999f1efec9b"
+    ],
+    "subjectNames": [
+      "Scissor Cutting Practice Skills - Early Preschool"
+    ],
+    "seqNo": 9,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.604Z"
+  },
+  {
+    "id": "53c1ced9-66d6-4a6f-b740-27693626ee1b",
+    "name": "EZ Blending With Miss Rennu - Short Vowel A",
+    "levelIds": [
+      "21d09482-47e3-4024-9e0e-cf7fd7d54758",
+      "e0c21942-590a-4bff-a3b9-4b83700f0153"
+    ],
+    "levelNames": [
+      "Early Preschool",
+      "Preschool"
+    ],
+    "subjectIds": [
+      "bb3d2acd-107c-4f09-9d85-49ffc72164ab",
+      "759bfc9f-0fd6-48fc-8eed-c2b75d570047"
+    ],
+    "subjectNames": [
+      "EZ Blending With Miss Rennu A Vowels - EP",
+      "EZ Blending With Miss Rennu A Vowels - PS"
+    ],
+    "seqNo": 10,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.604Z"
+  },
+  {
+    "id": "b9597043-da54-40a2-8415-e05a55f4df3b",
+    "name": "EZ Blending With Miss Rennu - Short Vowel O",
+    "levelIds": [
+      "21d09482-47e3-4024-9e0e-cf7fd7d54758",
+      "e0c21942-590a-4bff-a3b9-4b83700f0153"
+    ],
+    "levelNames": [
+      "Early Preschool",
+      "Preschool"
+    ],
+    "subjectIds": [
+      "93bf55f3-d3ab-47cd-8e26-dbbe24946e0f",
+      "986f539e-3d19-4bcb-84f7-77e20c23f4b1"
+    ],
+    "subjectNames": [
+      "EZ Blending With Miss Rennu O Vowels - EP",
+      "EZ Blending With Miss Rennu O Vowels - PS"
+    ],
+    "seqNo": 11,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.604Z"
+  },
+  {
+    "id": "08c9f24f-6605-40de-b48f-bff818f629be",
+    "name": "Science & Critical Thinking - Series 1",
+    "levelIds": [
+      "e0c21942-590a-4bff-a3b9-4b83700f0153",
+      "78f1e785-b026-4996-88b9-c8bed3f9ca36"
+    ],
+    "levelNames": [
+      "Preschool",
+      "Pre-Kindergarten"
+    ],
+    "subjectIds": [
+      "a90f83eb-4f5e-4b20-86bd-5d130371d9a5",
+      "acd2fda0-db2a-4a6d-badc-3fb91848a53e"
+    ],
+    "subjectNames": [
+      "Miss Rennu's Science Recipes - Series 1",
+      "Storytime With Miss Rennu - Early Preschool"
+    ],
+    "seqNo": 12,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.604Z"
+  },
+  {
+    "id": "2f33cefc-eb9b-464b-a258-68c3d23d19cb",
+    "name": "EZ Blending With Miss Rennu - Short Vowel U",
+    "levelIds": [
+      "e0c21942-590a-4bff-a3b9-4b83700f0153"
+    ],
+    "levelNames": [
+      "Preschool"
+    ],
+    "subjectIds": [
+      "55a08e83-0606-4a0b-af40-4436e9d67f1b"
+    ],
+    "subjectNames": [
+      "EZ Blending With Miss Rennu U Vowels - PS"
+    ],
+    "seqNo": 13,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.604Z"
+  },
+  {
+    "id": "fba99d97-2040-487d-b9bd-150136c2342a",
+    "name": "EZ Blending With Miss Rennu - Short Vowel E",
+    "levelIds": [
+      "e0c21942-590a-4bff-a3b9-4b83700f0153"
+    ],
+    "levelNames": [
+      "Preschool"
+    ],
+    "subjectIds": [
+      "dd259954-d9a4-4352-84a8-ff5e89f1ce48"
+    ],
+    "subjectNames": [
+      "EZ Blending With Miss Rennu E Vowels - PS"
+    ],
+    "seqNo": 14,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.604Z"
+  },
+  {
+    "id": "d04c883e-0e7a-4844-9e09-5a72c456f098",
+    "name": "EZ Blending With Miss Rennu - Short Vowel I",
+    "levelIds": [
+      "e0c21942-590a-4bff-a3b9-4b83700f0153"
+    ],
+    "levelNames": [
+      "Preschool"
+    ],
+    "subjectIds": [
+      "bc9e8ce9-108c-467f-9b3b-3e4310609f50",
+      "fb19923c-6457-41e6-a28f-b3b34ac6cedf"
+    ],
+    "subjectNames": [
+      "EZ Blending With Miss Rennu I Vowels - PS",
+      "Creative Hands-On Activities With Miss Rennu"
+    ],
+    "seqNo": 15,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.604Z"
+  },
+  {
+    "id": "744517f7-a5c9-4cc3-bb62-867d68faeec9",
+    "name": "Get Creative With Miss Rennu - Preschool",
+    "levelIds": [
+      "e0c21942-590a-4bff-a3b9-4b83700f0153"
+    ],
+    "levelNames": [
+      "Preschool"
+    ],
+    "subjectIds": [
+      "fb19923c-6457-41e6-a28f-b3b34ac6cedf"
+    ],
+    "subjectNames": [
+      "Creative Hands-On Activities With Miss Rennu"
+    ],
+    "seqNo": 16,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.604Z"
+  },
+  {
+    "id": "bbb0fd2a-7d03-4e18-b94b-0ab9cee795e5",
+    "name": "Sack Book of Activities , Get Creative With Miss Rennu - Preschool",
+    "levelIds": [
+      "e0c21942-590a-4bff-a3b9-4b83700f0153"
+    ],
+    "levelNames": [
+      "Preschool"
+    ],
+    "subjectIds": [
+      "fb19923c-6457-41e6-a28f-b3b34ac6cedf"
+    ],
+    "subjectNames": [
+      "Creative Hands-On Activities With Miss Rennu"
+    ],
+    "seqNo": 17,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.605Z"
+  },
+  {
+    "id": "dc43b4bc-0534-497f-bdaf-d4eeb08f958d",
+    "name": "Storytime With Miss Rennu",
+    "levelIds": [
+      "e0c21942-590a-4bff-a3b9-4b83700f0153",
+      "21d09482-47e3-4024-9e0e-cf7fd7d54758"
+    ],
+    "levelNames": [
+      "Preschool",
+      "Early Preschool"
+    ],
+    "subjectIds": [
+      "acd2fda0-db2a-4a6d-badc-3fb91848a53e",
+      "1106c046-4f73-4c5d-b67c-dd29d6569ea1"
+    ],
+    "subjectNames": [
+      "Storytime With Miss Rennu - Early Preschool",
+      "Storytime With Miss Rennu -Early Preschool"
+    ],
+    "seqNo": 18,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.605Z"
+  },
+  {
+    "id": "652d5bb7-a833-49dc-aace-10f865226311",
+    "name": "Count With Miss Rennu - Series 2 - Numbers 20-100 - PS",
+    "levelIds": [
+      "e0c21942-590a-4bff-a3b9-4b83700f0153"
+    ],
+    "levelNames": [
+      "Preschool"
+    ],
+    "subjectIds": [
+      "e0cfe8d2-6801-4974-9395-9d7d2533f495"
+    ],
+    "subjectNames": [
+      "Math Counting 20-100 for Preschool"
+    ],
+    "seqNo": 19,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.605Z"
+  },
+  {
+    "id": "000a5fba-fadd-46dc-af7b-e89309c7ada1",
+    "name": "Math Counting Quizzes 0-100",
+    "levelIds": [
+      "e0c21942-590a-4bff-a3b9-4b83700f0153"
+    ],
+    "levelNames": [
+      "Preschool"
+    ],
+    "subjectIds": [
+      "8cc6e6a1-04e7-47cd-a8de-eb291f263f33"
+    ],
+    "subjectNames": [
+      "Math Counting Quizzes 0-100"
+    ],
+    "seqNo": 20,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.605Z"
+  },
+  {
+    "id": "ca21b002-b1cd-4070-b207-5d5124fd88aa",
+    "name": "Public Speaking Poems for Preschool",
+    "levelIds": [
+      "e0c21942-590a-4bff-a3b9-4b83700f0153"
+    ],
+    "levelNames": [
+      "Preschool"
+    ],
+    "subjectIds": [
+      "0e9a70a4-76f6-4b88-9971-a93de06fd385"
+    ],
+    "subjectNames": [
+      "Monthly Public Speaking Poems for PS"
+    ],
+    "seqNo": 21,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.605Z"
+  },
+  {
+    "id": "c7534795-6ecb-4c01-a852-82a591c5628d",
+    "name": "Monthly Music for Preschool",
+    "levelIds": [
+      "e0c21942-590a-4bff-a3b9-4b83700f0153"
+    ],
+    "levelNames": [
+      "Preschool"
+    ],
+    "subjectIds": [
+      "05258dab-b70d-4579-951e-d10ab75c6a9d"
+    ],
+    "subjectNames": [
+      "Monthly Music for Preschool"
+    ],
+    "seqNo": 22,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.605Z"
+  },
+  {
+    "id": "ab986d12-35cb-4f82-a9cd-eccf199509e7",
+    "name": "Yearly Teaching Schedule for Preschool",
+    "levelIds": [
+      "e0c21942-590a-4bff-a3b9-4b83700f0153"
+    ],
+    "levelNames": [
+      "Preschool"
+    ],
+    "subjectIds": [
+      "d194a9d8-ec6a-4654-9eb2-6721b57fff8f"
+    ],
+    "subjectNames": [
+      "Yearly Teaching Schedules Preschool"
+    ],
+    "seqNo": 23,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.605Z"
+  },
+  {
+    "id": "7fdaba6b-46c7-4f19-8a74-54755d4853fd",
+    "name": "Sight Words for Preschool & PreK",
+    "levelIds": [
+      "78f1e785-b026-4996-88b9-c8bed3f9ca36"
+    ],
+    "levelNames": [
+      "Pre-Kindergarten"
+    ],
+    "subjectIds": [
+      "069218ce-24dd-4590-bae9-438606ffcbad"
+    ],
+    "subjectNames": [
+      "Sight Words for Preschool & PreK"
+    ],
+    "seqNo": 24,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.605Z"
+  },
+  {
+    "id": "29f473ef-6f96-48e0-85fa-8c52277a1bc2",
+    "name": "Alphabet Art With Miss Rennu - Series 1",
+    "levelIds": [
+      "78f1e785-b026-4996-88b9-c8bed3f9ca36"
+    ],
+    "levelNames": [
+      "Pre-Kindergarten"
+    ],
+    "subjectIds": [
+      "8fb0b80a-c66d-45e0-909d-06b8cd469cca"
+    ],
+    "subjectNames": [
+      "Alphabet Art Series 1"
+    ],
+    "seqNo": 25,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.605Z"
+  },
+  {
+    "id": "c6cbbbab-10f7-4f41-bf09-956c4892e39e",
+    "name": "Storytime With Miss Rennu - PreK",
+    "levelIds": [
+      "78f1e785-b026-4996-88b9-c8bed3f9ca36"
+    ],
+    "levelNames": [
+      "Pre-Kindergarten"
+    ],
+    "subjectIds": [
+      "82d1eb77-3671-4c95-9b0e-855543d719a9"
+    ],
+    "subjectNames": [
+      "Storytime With Miss Rennu  - PreK"
+    ],
+    "seqNo": 26,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.605Z"
+  },
+  {
+    "id": "532cf8f1-fc28-43cb-b733-b63e399f2faf",
+    "name": "Storytime With Miss Rennu - PreK , Science Stories With Miss Rennu",
+    "levelIds": [
+      "78f1e785-b026-4996-88b9-c8bed3f9ca36"
+    ],
+    "levelNames": [
+      "Pre-Kindergarten"
+    ],
+    "subjectIds": [
+      "82d1eb77-3671-4c95-9b0e-855543d719a9",
+      "f87989c4-34b9-4b83-8d9f-54ba295f06b5"
+    ],
+    "subjectNames": [
+      "Storytime With Miss Rennu  - PreK",
+      "Storytime With Miss Rennu  - PreK, Science Stories"
+    ],
+    "seqNo": 27,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.605Z"
+  },
+  {
+    "id": "af3f512b-fc0e-44a7-8417-738caa7ada08",
+    "name": "Miss Rennu's Reading Recipes Level 2",
+    "levelIds": [
+      "78f1e785-b026-4996-88b9-c8bed3f9ca36"
+    ],
+    "levelNames": [
+      "Pre-Kindergarten"
+    ],
+    "subjectIds": [
+      "77a43b52-586b-4682-b1dc-f573a9eb3ee9"
+    ],
+    "subjectNames": [
+      "Miss Rennu's Reading Recipes Level 2"
+    ],
+    "seqNo": 28,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.606Z"
+  },
+  {
+    "id": "8392532d-0ff0-4a51-bfcd-189a8685e5d9",
+    "name": "Miss Rennu's Math Recipes Level 2",
+    "levelIds": [
+      "78f1e785-b026-4996-88b9-c8bed3f9ca36"
+    ],
+    "levelNames": [
+      "Pre-Kindergarten"
+    ],
+    "subjectIds": [
+      "c71c66d2-d4e0-486e-86f7-1638dba32d96"
+    ],
+    "subjectNames": [
+      "Miss Rennu's Math Recipes Level 2"
+    ],
+    "seqNo": 29,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.606Z"
+  },
+  {
+    "id": "062d018b-f73b-46e4-b676-2208127fda18",
+    "name": "Color Alphabet Books",
+    "levelIds": [
+      "a5d26ccb-4456-479d-9720-2992a309286b"
+    ],
+    "levelNames": [
+      "Infant and Toddler"
+    ],
+    "subjectIds": [
+      "75cb6631-44d3-4877-b6f9-d14688cea0af"
+    ],
+    "subjectNames": [
+      "Color Books"
+    ],
+    "seqNo": 30,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.606Z"
+  },
+  {
+    "id": "296b260f-f9ec-4646-b66d-8d4e7cf8acc5",
+    "name": "Poetic Phonics Safari Adventure",
+    "levelIds": [
+      "a5d26ccb-4456-479d-9720-2992a309286b"
+    ],
+    "levelNames": [
+      "Infant and Toddler"
+    ],
+    "subjectIds": [
+      "d4a38037-319b-4404-8680-4b10d2f6937a"
+    ],
+    "subjectNames": [
+      "Phonics for Infants & Toddlers"
+    ],
+    "seqNo": 31,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.606Z"
+  },
+  {
+    "id": "43ba09ee-6341-4188-b2d7-e9ddda4ca4b3",
+    "name": "Public Speaking Stories, Speeches & Poems for Pre-K",
+    "levelIds": [
+      "78f1e785-b026-4996-88b9-c8bed3f9ca36"
+    ],
+    "levelNames": [
+      "Pre-Kindergarten"
+    ],
+    "subjectIds": [
+      "d25c507a-11bf-4bcd-bcd9-7247d3476d94"
+    ],
+    "subjectNames": [
+      "Public Speaking Stories & Poems for Pre-K"
+    ],
+    "seqNo": 32,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.607Z"
+  },
+  {
+    "id": "5e83fb3f-2ee8-45b6-a17a-46ae746efed2",
+    "name": "Science & Critical Thinking - Series 2",
+    "levelIds": [
+      "78f1e785-b026-4996-88b9-c8bed3f9ca36"
+    ],
+    "levelNames": [
+      "Pre-Kindergarten"
+    ],
+    "subjectIds": [
+      "4f24d42c-1ada-49c2-a983-b5ea6eedfe41"
+    ],
+    "subjectNames": [
+      "Miss Rennu's Science Recipes - Series 2"
+    ],
+    "seqNo": 33,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.607Z"
+  },
+  {
+    "id": "4606c619-bb71-4bb5-b756-2eb6e22dabee",
+    "name": "Yearly Teaching Schedules Pre-Kindergarten",
+    "levelIds": [
+      "78f1e785-b026-4996-88b9-c8bed3f9ca36"
+    ],
+    "levelNames": [
+      "Pre-Kindergarten"
+    ],
+    "subjectIds": [
+      "748f1a6e-2c2f-4991-980e-da58cb3e2d27"
+    ],
+    "subjectNames": [
+      "Yearly Teaching Schedules Pre-Kindergarten"
+    ],
+    "seqNo": 34,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.607Z"
+  },
+  {
+    "id": "60ebfe58-82ab-424f-9eeb-61aed8611099",
+    "name": "Preschool Monthly Worksheets 2021-2022",
+    "levelIds": [
+      "e0c21942-590a-4bff-a3b9-4b83700f0153"
+    ],
+    "levelNames": [
+      "Preschool"
+    ],
+    "subjectIds": [
+      "7c36c71b-855b-4182-8e57-44191d6ed897"
+    ],
+    "subjectNames": [
+      "Preschool Monthly Worksheets"
+    ],
+    "seqNo": 35,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.607Z"
+  },
+  {
+    "id": "5aecac38-214c-4778-a2fd-0906d4cf8575",
+    "name": "PreK Monthly Worksheets 2021-2022",
+    "levelIds": [
+      "78f1e785-b026-4996-88b9-c8bed3f9ca36"
+    ],
+    "levelNames": [
+      "Pre-Kindergarten"
+    ],
+    "subjectIds": [
+      "838081f9-5ad3-42e2-8815-0a8c6dbbf0cc"
+    ],
+    "subjectNames": [
+      "PreK Monthly Booklets"
+    ],
+    "seqNo": 36,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.607Z"
+  },
+  {
+    "id": "1a5c573d-2a08-4412-958c-fa715e528782",
+    "name": "Creative Writing After School Level 1",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "af3c4715-b1df-4bf9-8065-22457cd84933"
+    ],
+    "subjectNames": [
+      "Creative Writing Level 1 -  Series 1"
+    ],
+    "seqNo": 37,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.607Z"
+  },
+  {
+    "id": "a73562f2-57d4-4192-b7b5-2981ea9b13b6",
+    "name": "Comprehension & Reading After School Level 1",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "02e67cc0-e4d2-41d7-8783-996f42aa9071"
+    ],
+    "subjectNames": [
+      "Comprehension Critters Level 1"
+    ],
+    "seqNo": 38,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.607Z"
+  },
+  {
+    "id": "cd4ffa43-95f7-43a9-9c14-b0870be5d30e",
+    "name": "Mental Math Level 1",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "4517ffc6-e523-463d-a710-57bee7e6166e"
+    ],
+    "subjectNames": [
+      "Mental Math Level 1"
+    ],
+    "seqNo": 39,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.607Z"
+  },
+  {
+    "id": "626982d6-896e-4c7c-bb74-79d0f07767e0",
+    "name": "STEAM Science Lessons for After School Level 1",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "b52a448b-52c1-4514-b032-929858b20cbd"
+    ],
+    "subjectNames": [
+      "Steam Level 1"
+    ],
+    "seqNo": 40,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.608Z"
+  },
+  {
+    "id": "899fed44-ed31-4ffd-b6f1-ae8a9fd9edd4",
+    "name": "Math Workbooks for Grades 1 and 2",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "c3840e89-90b0-4283-9d08-70ebf13de96e"
+    ],
+    "subjectNames": [
+      "Math Workbooks Level 1"
+    ],
+    "seqNo": 41,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.608Z"
+  },
+  {
+    "id": "dafaca41-a28a-4ec5-816f-15fdb4f26588",
+    "name": "Spell-Gate Level 1 Quiz & Lesson",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "a4336a56-2a38-417b-8b7b-6412621847e3",
+      "e308cc0b-c281-4c1e-ba4d-431e148f8f6e"
+    ],
+    "subjectNames": [
+      "Spelling & Vocabulary Level 1",
+      "Spelling & Vocabulary Level 3"
+    ],
+    "seqNo": 42,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.608Z"
+  },
+  {
+    "id": "4858f230-f164-419b-bd2d-a96f069a57f2",
+    "name": "Spell-Gate Level 2 Quiz & Lesson",
+    "levelIds": [
+      "ada29e09-e6c2-4739-b50d-6134d625ea0d"
+    ],
+    "levelNames": [
+      "After School Level 2"
+    ],
+    "subjectIds": [
+      "92ac36bc-c091-4735-a5ec-92651d8518d3",
+      "e308cc0b-c281-4c1e-ba4d-431e148f8f6e"
+    ],
+    "subjectNames": [
+      "Spelling & Vocabulary Level 2",
+      "Spelling & Vocabulary Level 3"
+    ],
+    "seqNo": 43,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.609Z"
+  },
+  {
+    "id": "488d06d5-cdc3-41cd-8f1e-7a06da24294a",
+    "name": "Reader Theater Scripts Level 1",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "f065e860-bd82-4453-8251-0f0ba5cead44"
+    ],
+    "subjectNames": [
+      "Public Speaking Level 1"
+    ],
+    "seqNo": 44,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.609Z"
+  },
+  {
+    "id": "b7660f56-abd8-4f5a-a833-aeb09a39c184",
+    "name": "Teaching Schedule 2021-2022 - After School Level 1",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "b064bd3e-93ee-4127-aaea-ce56cd368853"
+    ],
+    "subjectNames": [
+      "Teaching Schedule After School Level 1"
+    ],
+    "seqNo": 45,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.609Z"
+  },
+  {
+    "id": "7148ed58-f2d1-4b45-9dfb-fab2d83ad016",
+    "name": "Spell-Gate Level 3 Quiz & Lesson",
+    "levelIds": [
+      "cb9e3945-7f8b-43fd-b6cc-6cbafd3e3431"
+    ],
+    "levelNames": [
+      "After School Level 3"
+    ],
+    "subjectIds": [
+      "e308cc0b-c281-4c1e-ba4d-431e148f8f6e"
+    ],
+    "subjectNames": [
+      "Spelling & Vocabulary Level 3"
+    ],
+    "seqNo": 46,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.609Z"
+  },
+  {
+    "id": "f0d9cea8-fb70-49ce-a333-84eb1f9ae429",
+    "name": "Mental Math Level 2",
+    "levelIds": [
+      "ada29e09-e6c2-4739-b50d-6134d625ea0d",
+      "cb9e3945-7f8b-43fd-b6cc-6cbafd3e3431"
+    ],
+    "levelNames": [
+      "After School Level 2",
+      "After School Level 3"
+    ],
+    "subjectIds": [
+      "76ee599e-82bb-4020-828b-00f030d433ec",
+      "d4c0e2c4-54c1-412a-be35-4b739b302a1a"
+    ],
+    "subjectNames": [
+      "Mental Math Level 2",
+      "Math Workbooks Level 3"
+    ],
+    "seqNo": 47,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.609Z"
+  },
+  {
+    "id": "39cb6360-2aaf-4f4a-9298-e2aec9cbe863",
+    "name": "Math Workbooks for Grades 3 & 4",
+    "levelIds": [
+      "ada29e09-e6c2-4739-b50d-6134d625ea0d"
+    ],
+    "levelNames": [
+      "After School Level 2"
+    ],
+    "subjectIds": [
+      "d46a7c6d-9444-4b4f-a0eb-6b790ab8352c"
+    ],
+    "subjectNames": [
+      "Math Workbooks Level 2"
+    ],
+    "seqNo": 48,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.610Z"
+  },
+  {
+    "id": "1acc9069-884d-453a-b3e6-806f7c4bac6f",
+    "name": "Spanish Lessons for After School Level 2",
+    "levelIds": [
+      "ada29e09-e6c2-4739-b50d-6134d625ea0d"
+    ],
+    "levelNames": [
+      "After School Level 2"
+    ],
+    "subjectIds": [
+      "23105841-78f2-47c3-b8f4-27f70949be41",
+      "49841801-9b50-49a6-8c21-220ed3e5e879"
+    ],
+    "subjectNames": [
+      "Spanish Lessons",
+      "Social Studies & Science Lessons After School Level 2"
+    ],
+    "seqNo": 49,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.610Z"
+  },
+  {
+    "id": "e1fe068d-4bb3-4b00-bb42-e6da4747487c",
+    "name": "Social Studies & Science Lessons Level 2",
+    "levelIds": [
+      "ada29e09-e6c2-4739-b50d-6134d625ea0d"
+    ],
+    "levelNames": [
+      "After School Level 2"
+    ],
+    "subjectIds": [
+      "49841801-9b50-49a6-8c21-220ed3e5e879"
+    ],
+    "subjectNames": [
+      "Social Studies & Science Lessons After School Level 2"
+    ],
+    "seqNo": 50,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.610Z"
+  },
+  {
+    "id": "47019490-f666-4cfc-9741-739d5e21f3bc",
+    "name": "STEAM Science Lessons for After School Level 2",
+    "levelIds": [
+      "ada29e09-e6c2-4739-b50d-6134d625ea0d"
+    ],
+    "levelNames": [
+      "After School Level 2"
+    ],
+    "subjectIds": [
+      "e8b25b73-2a69-4179-9570-48c71cbbfa80"
+    ],
+    "subjectNames": [
+      "Steam Level 2"
+    ],
+    "seqNo": 51,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.610Z"
+  },
+  {
+    "id": "2e34bb84-5435-4e19-967f-f93058b0ae19",
+    "name": "Teaching Schedule 2021-2022 - After School Level 2",
+    "levelIds": [
+      "ada29e09-e6c2-4739-b50d-6134d625ea0d"
+    ],
+    "levelNames": [
+      "After School Level 2"
+    ],
+    "subjectIds": [
+      "d1f4e51f-e16d-4964-bebb-d4baf9cba038"
+    ],
+    "subjectNames": [
+      "Teaching Schedule After School Level 2"
+    ],
+    "seqNo": 52,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.610Z"
+  },
+  {
+    "id": "f833f81f-b87a-40fa-a837-f9d9ea3098cf",
+    "name": "Enrichment Packets & Workbooks After School Level 3",
+    "levelIds": [
+      "cb9e3945-7f8b-43fd-b6cc-6cbafd3e3431"
+    ],
+    "levelNames": [
+      "After School Level 3"
+    ],
+    "subjectIds": [
+      "1b2eb896-2590-4bbd-b48a-2a94cb8f0dee"
+    ],
+    "subjectNames": [
+      "Enrichment Learning Packets Level 3"
+    ],
+    "seqNo": 53,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.610Z"
+  },
+  {
+    "id": "92402e0c-d939-4353-b1a4-e3e5afc932e5",
+    "name": "Mental Math Level 3",
+    "levelIds": [
+      "cb9e3945-7f8b-43fd-b6cc-6cbafd3e3431"
+    ],
+    "levelNames": [
+      "After School Level 3"
+    ],
+    "subjectIds": [
+      "99c6c01c-be0f-48f6-a26d-deff19901e65",
+      "d4c0e2c4-54c1-412a-be35-4b739b302a1a"
+    ],
+    "subjectNames": [
+      "Mental Math Level 3",
+      "Math Workbooks Level 3"
+    ],
+    "seqNo": 54,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.611Z"
+  },
+  {
+    "id": "f09cfdaf-9b77-4251-8d72-b8ff23b110fc",
+    "name": "Creative Writing After School Level 3 - Complete the Story",
+    "levelIds": [
+      "cb9e3945-7f8b-43fd-b6cc-6cbafd3e3431"
+    ],
+    "levelNames": [
+      "After School Level 3"
+    ],
+    "subjectIds": [
+      "24010229-feab-42cb-a9ab-f4452a0b3668"
+    ],
+    "subjectNames": [
+      "Creative Writing Level 3 - Series 1"
+    ],
+    "seqNo": 55,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.611Z"
+  },
+  {
+    "id": "e7976761-b17a-47d6-a919-72660ed73b9a",
+    "name": "Comprehension & Reading After School Level 3",
+    "levelIds": [
+      "cb9e3945-7f8b-43fd-b6cc-6cbafd3e3431",
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 3",
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "fd52bc93-ceab-4073-b3e7-2a5d1a76a4f9",
+      "02e67cc0-e4d2-41d7-8783-996f42aa9071"
+    ],
+    "subjectNames": [
+      "Comprehension Critters Level 3",
+      "Comprehension Critters Level 1"
+    ],
+    "seqNo": 56,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.611Z"
+  },
+  {
+    "id": "c3bb98ca-f860-4695-9666-5f7ec5a88051",
+    "name": "Teaching Schedule 2021-2022 - After School Level 3",
+    "levelIds": [
+      "cb9e3945-7f8b-43fd-b6cc-6cbafd3e3431"
+    ],
+    "levelNames": [
+      "After School Level 3"
+    ],
+    "subjectIds": [
+      "fc85f1f3-38e4-475d-a26e-777314eca1a8"
+    ],
+    "subjectNames": [
+      "Teaching Schedule After School Level 3"
+    ],
+    "seqNo": 57,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.611Z"
+  },
+  {
+    "id": "017fef7b-0c9f-4b12-993a-32a7e32b70a3",
+    "name": "EZ Vocabulary Quiz for the 26 Letters of the Alphabet",
+    "levelIds": [
+      "e0c21942-590a-4bff-a3b9-4b83700f0153"
+    ],
+    "levelNames": [
+      "Preschool"
+    ],
+    "subjectIds": [
+      "764b1553-acfa-4788-adbc-4cd5023014a2"
+    ],
+    "subjectNames": [
+      "EZ Vocabulary With Miss Rennu Series 1 Quiz - Preschool Level"
+    ],
+    "seqNo": 58,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.611Z"
+  },
+  {
+    "id": "fca3ff94-a556-498b-b79b-13463cb7b26b",
+    "name": "Public Speaking Monthly Projects for Preschool",
+    "levelIds": [
+      "e0c21942-590a-4bff-a3b9-4b83700f0153"
+    ],
+    "levelNames": [
+      "Preschool"
+    ],
+    "subjectIds": [
+      "0e9a70a4-76f6-4b88-9971-a93de06fd385"
+    ],
+    "subjectNames": [
+      "Monthly Public Speaking Poems for PS"
+    ],
+    "seqNo": 59,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.611Z"
+  },
+  {
+    "id": "06317d76-c7a4-47db-ace3-6bac85d965c3",
+    "name": "Comprehension Critters - Level 1 - Dinosaur Theme",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f",
+      "ada29e09-e6c2-4739-b50d-6134d625ea0d"
+    ],
+    "levelNames": [
+      "After School Level 1",
+      "After School Level 2"
+    ],
+    "subjectIds": [
+      "8f2c73a1-b65c-45fa-928d-8929c51115d7"
+    ],
+    "subjectNames": [
+      "All About Dinosaurs"
+    ],
+    "seqNo": 60,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.611Z"
+  },
+  {
+    "id": "227e8950-af23-4933-9d87-bf8ff31b2e25",
+    "name": "Language Art Mixed Activities",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "1bb92733-f95f-4280-8beb-a8fc88512055"
+    ],
+    "subjectNames": [
+      "Language Arts & Grammar"
+    ],
+    "seqNo": 61,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.611Z"
+  },
+  {
+    "id": "b54de1a2-7df5-423e-b349-f70ac523d2cb",
+    "name": "Spelling and Vocabulary Level 2 - Year 2",
+    "levelIds": [
+      "ada29e09-e6c2-4739-b50d-6134d625ea0d"
+    ],
+    "levelNames": [
+      "After School Level 2"
+    ],
+    "subjectIds": [
+      "92ac36bc-c091-4735-a5ec-92651d8518d3"
+    ],
+    "subjectNames": [
+      "Spelling & Vocabulary Level 2"
+    ],
+    "seqNo": 62,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.611Z"
+  },
+  {
+    "id": "9017b5ec-bfbb-48f9-8e5a-358c766d3656",
+    "name": "Comprehension Critters - Level 2 - Mixed Topics",
+    "levelIds": [
+      "ada29e09-e6c2-4739-b50d-6134d625ea0d"
+    ],
+    "levelNames": [
+      "After School Level 2"
+    ],
+    "subjectIds": [
+      "6539930b-36d9-4edc-9dde-9edd3a5cb51a"
+    ],
+    "subjectNames": [
+      "Comprehension Critters Level 2"
+    ],
+    "seqNo": 63,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.613Z"
+  },
+  {
+    "id": "5f789ef1-a8b2-4462-9fdd-83cefe1e5b8d",
+    "name": "Summer Camp 2022 - Level 1 - Human Body Systems",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "9f181923-17e2-4ef5-9453-415a7ae5f560"
+    ],
+    "subjectNames": [
+      "Human Body Systems Summer Theme"
+    ],
+    "seqNo": 64,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.613Z"
+  },
+  {
+    "id": "02578f26-f78f-473b-9db1-a2638414fe32",
+    "name": "Comprehension Critters - Level 2 & 3 - Getting to Know the Word",
+    "levelIds": [
+      "cb9e3945-7f8b-43fd-b6cc-6cbafd3e3431"
+    ],
+    "levelNames": [
+      "After School Level 3"
+    ],
+    "subjectIds": [
+      "fd52bc93-ceab-4073-b3e7-2a5d1a76a4f9"
+    ],
+    "subjectNames": [
+      "Comprehension Critters Level 3"
+    ],
+    "seqNo": 65,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.613Z"
+  },
+  {
+    "id": "7fb36641-f15b-43e9-89de-eb65adcce35d",
+    "name": "Math Workbooks for Grades 5 & 6",
+    "levelIds": [
+      "cb9e3945-7f8b-43fd-b6cc-6cbafd3e3431"
+    ],
+    "levelNames": [
+      "After School Level 3"
+    ],
+    "subjectIds": [
+      "d4c0e2c4-54c1-412a-be35-4b739b302a1a",
+      "99c6c01c-be0f-48f6-a26d-deff19901e65"
+    ],
+    "subjectNames": [
+      "Math Workbooks Level 3",
+      "Mental Math Level 3"
+    ],
+    "seqNo": 66,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.614Z"
+  },
+  {
+    "id": "9c29354f-ea91-4e28-9631-af742cbb154f",
+    "name": "Homework Assignment - Early Preschool",
+    "levelIds": [
+      "21d09482-47e3-4024-9e0e-cf7fd7d54758"
+    ],
+    "levelNames": [
+      "Early Preschool"
+    ],
+    "subjectIds": [
+      "f4b14f75-aa86-44aa-9759-d2e905569517"
+    ],
+    "subjectNames": [
+      "Monthly Homework Assignment - Early Preschool"
+    ],
+    "seqNo": 67,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.614Z"
+  },
+  {
+    "id": "b649518a-74ad-461a-8f4a-c18f680f2567",
+    "name": "Summer Camp 2023 - Level 1 - Exploring the Universe",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "cec7adcc-8fef-421c-9591-2efb8a301247"
+    ],
+    "subjectNames": [
+      "Summer Camp 2023 - Exploring the Universe"
+    ],
+    "seqNo": 68,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.614Z"
+  },
+  {
+    "id": "f4417834-ed0a-4d85-a18a-9c7e1fea3ab7",
+    "name": "Invest in Our Planet Level 1",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "d4766aee-26ac-40d5-add1-eda64a4fcbe2"
+    ],
+    "subjectNames": [
+      "Spring Camp 2023 - Level 1 - Invest In Our Planet"
+    ],
+    "seqNo": 69,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.614Z"
+  },
+  {
+    "id": "6158546f-6614-490e-bb66-34dfa5c0a30e",
+    "name": "Invest in Our Planet Level 2",
+    "levelIds": [
+      "ada29e09-e6c2-4739-b50d-6134d625ea0d"
+    ],
+    "levelNames": [
+      "After School Level 2"
+    ],
+    "subjectIds": [
+      "d6d7f5f7-b262-4021-b95b-6629235796c4"
+    ],
+    "subjectNames": [
+      "Spring Camp 2023 - Level 2 - Invest In Our Planet"
+    ],
+    "seqNo": 70,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.614Z"
+  },
+  {
+    "id": "af240efa-a5e2-4545-9582-473f3abd0533",
+    "name": "Public Speaking Stories, Speeches & Poems for Pre-K, Homework Assignment - Pre-K",
+    "levelIds": [
+      "78f1e785-b026-4996-88b9-c8bed3f9ca36"
+    ],
+    "levelNames": [
+      "Pre-Kindergarten"
+    ],
+    "subjectIds": [
+      "d8239715-04f9-4984-a1d5-4f8a8e3b6b22",
+      "9f785a40-2962-4c08-90f7-6eb579faa61d"
+    ],
+    "subjectNames": [
+      "Public Speaking Stories & Poems for Pre-K, Monthly Homework Assignment - Pre-K",
+      "Public Speaking Stories & Poems for Pre-K, Pre-K Level Homework Assignments - Parents"
+    ],
+    "seqNo": 71,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.614Z"
+  },
+  {
+    "id": "d7811245-877e-4254-8e52-3a361ce35dae",
+    "name": "EZ Stories With Miss Rennu - EPS Level",
+    "levelIds": [
+      "21d09482-47e3-4024-9e0e-cf7fd7d54758"
+    ],
+    "levelNames": [
+      "Early Preschool"
+    ],
+    "subjectIds": [
+      "2275e429-052a-4394-9a05-cc5c82c56ee8",
+      "1106c046-4f73-4c5d-b67c-dd29d6569ea1",
+      "565e6690-e748-434c-8989-33a2c5c2349a",
+      "b240af84-874b-4ce5-bd27-8eeb3e638cc8"
+    ],
+    "subjectNames": [
+      "EZ Stories With Miss Rennu - EPS",
+      "Storytime With Miss Rennu -Early Preschool",
+      "Storytime With Miss Rennu -Early Preschool, EZ Stories With Miss Rennu - EPS",
+      "Storytime for Early Preschool"
+    ],
+    "seqNo": 72,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.614Z"
+  },
+  {
+    "id": "8a3b18df-561e-4ea7-8ab9-52df83c58845",
+    "name": "EZ Stories With Miss Rennu - PreK Level",
+    "levelIds": [
+      "78f1e785-b026-4996-88b9-c8bed3f9ca36"
+    ],
+    "levelNames": [
+      "Pre-Kindergarten"
+    ],
+    "subjectIds": [
+      "b9d96d3a-3877-4e6f-9480-295f744b899e"
+    ],
+    "subjectNames": [
+      "EZ Stories With Miss Rennu - PS"
+    ],
+    "seqNo": 73,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.614Z"
+  },
+  {
+    "id": "824db3c4-46ad-4ac9-8d44-b0907dac0ace",
+    "name": "Creative Reading & Writing Series 2 - Level 1",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "bb276862-895d-4c45-9424-144d872604aa"
+    ],
+    "subjectNames": [
+      "Creative Reading & Writing Series 2 Level 1"
+    ],
+    "seqNo": 74,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.614Z"
+  },
+  {
+    "id": "6872e417-8c2a-469c-ae56-c1f9f4ea31a1",
+    "name": "First Grade  Math Workbooks (New 2023)",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "1ed88d99-b265-47d9-938b-6633e30ed535"
+    ],
+    "subjectNames": [
+      "All New (2023) Math Workbooks First Grade"
+    ],
+    "seqNo": 75,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.614Z"
+  },
+  {
+    "id": "56801db6-01bc-4732-91f6-70b3a79f2652",
+    "name": "Second Grade  Math Workbooks (New 2023)",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "00189cda-64cc-4f18-a344-1b7bff95fc3e"
+    ],
+    "subjectNames": [
+      "All New (2023) Math Workbooks Second Grade"
+    ],
+    "seqNo": 76,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.614Z"
+  },
+  {
+    "id": "13ce3eaf-98b3-4f24-bd61-a313dbda6612",
+    "name": "Third  Grade  Math Workbooks (New 2023)",
+    "levelIds": [
+      "ada29e09-e6c2-4739-b50d-6134d625ea0d"
+    ],
+    "levelNames": [
+      "After School Level 2"
+    ],
+    "subjectIds": [
+      "a1cd279b-f3c3-40e0-ba62-64500fe4a563"
+    ],
+    "subjectNames": [
+      "All New (2023) Math Workbooks Third Grade"
+    ],
+    "seqNo": 77,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.614Z"
+  },
+  {
+    "id": "e09f3441-153b-4c83-a345-b14d81336fdc",
+    "name": "Additional Worksheets for Review - Early Preschool",
+    "levelIds": [
+      "21d09482-47e3-4024-9e0e-cf7fd7d54758"
+    ],
+    "levelNames": [
+      "Early Preschool"
+    ],
+    "subjectIds": [
+      "8362cb42-19dd-42c6-bbe7-5963568eb7ac"
+    ],
+    "subjectNames": [
+      "Additional Worksheets for Review- Early Preschool"
+    ],
+    "seqNo": 78,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.614Z"
+  },
+  {
+    "id": "f6c406fb-1413-4ce3-b421-bdac996df6ed",
+    "name": "Meet the Animals With Miss Rennu - Alphabet Series Beginner Level",
+    "levelIds": [
+      "a5d26ccb-4456-479d-9720-2992a309286b"
+    ],
+    "levelNames": [
+      "Infant and Toddler"
+    ],
+    "subjectIds": [
+      "3d1defe8-8d50-4dbb-9f9b-ea6df897fff1"
+    ],
+    "subjectNames": [
+      "Meet the Animals With Miss Rennu - Beginner Level"
+    ],
+    "seqNo": 79,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.614Z"
+  },
+  {
+    "id": "6c5cd7c4-b219-4a1f-bf7e-10b5f84ddd6a",
+    "name": "Training Manuals for Instructors",
+    "levelIds": [
+      "a5d26ccb-4456-479d-9720-2992a309286b"
+    ],
+    "levelNames": [
+      "Infant and Toddler"
+    ],
+    "subjectIds": [
+      "916115a3-0f4f-4f33-bf59-93f09697e3e5"
+    ],
+    "subjectNames": [
+      "Training Manuals for Instructors, Training Material for Instructors"
+    ],
+    "seqNo": 80,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.614Z"
+  },
+  {
+    "id": "db1759aa-d337-479d-8a2a-adee7a9299d4",
+    "name": "Life In Earth's Chambers - Caves",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "f1c75a45-26ce-4d23-bc1b-d3b99e78579e"
+    ],
+    "subjectNames": [
+      "Life in Earth's Chambers - Caves - Spring Camp 2024 - Level 1"
+    ],
+    "seqNo": 81,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.614Z"
+  },
+  {
+    "id": "51695354-1bac-430c-bbbc-a7c123b0df2b",
+    "name": "Prehistoric Animals - Spring Camp 2024",
+    "levelIds": [
+      "ada29e09-e6c2-4739-b50d-6134d625ea0d"
+    ],
+    "levelNames": [
+      "After School Level 2"
+    ],
+    "subjectIds": [
+      "4954904a-5ea2-42f2-ae52-97de19808e0f"
+    ],
+    "subjectNames": [
+      "Prehistoric Animals - Spring Camp 2024"
+    ],
+    "seqNo": 82,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.615Z"
+  },
+  {
+    "id": "85d16840-3e35-40f6-bdca-606664d1cbbb",
+    "name": "Career Explorations Level 1, Career Explorations - Level 2",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "de52603f-1559-460d-8fb4-28bf4fc9b6d7"
+    ],
+    "subjectNames": [
+      "Summer Camp 2024 - World of Work Career Explorations - Level 1, Summer Camp 2024 - World of Work Career Explorations - Level 2"
+    ],
+    "seqNo": 83,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.615Z"
+  },
+  {
+    "id": "ae195ba6-ebcf-4136-baa7-e38d1f62a360",
+    "name": "Career Explorations Level 1",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "8242f7f0-47fa-4459-b610-437ec346912b"
+    ],
+    "subjectNames": [
+      "Summer Camp 2024 - World of Work Career Explorations - Level 1"
+    ],
+    "seqNo": 84,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.615Z"
+  },
+  {
+    "id": "7d99671d-57b7-48c8-9590-4287e49acde5",
+    "name": "Career Explorations - Level 2",
+    "levelIds": [
+      "ada29e09-e6c2-4739-b50d-6134d625ea0d",
+      "cb9e3945-7f8b-43fd-b6cc-6cbafd3e3431"
+    ],
+    "levelNames": [
+      "After School Level 2",
+      "After School Level 3"
+    ],
+    "subjectIds": [
+      "c9fa5a1b-ee49-4ada-817e-0b388afb9cfb"
+    ],
+    "subjectNames": [
+      "Summer Camp 2024 - World of Work Career Explorations - Level 2"
+    ],
+    "seqNo": 85,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.615Z"
+  },
+  {
+    "id": "e31ccda7-bc0f-4b1d-9343-c48f6ee023dc",
+    "name": "Spell Gate Level 1 - Series 2",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "a4336a56-2a38-417b-8b7b-6412621847e3"
+    ],
+    "subjectNames": [
+      "Spelling & Vocabulary Level 1"
+    ],
+    "seqNo": 86,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.615Z"
+  },
+  {
+    "id": "3e3ec4db-6ab5-4793-979d-acc9d9ea5fd6",
+    "name": "Eco Explorers - Recycling",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f",
+      "ada29e09-e6c2-4739-b50d-6134d625ea0d"
+    ],
+    "levelNames": [
+      "After School Level 1",
+      "After School Level 2"
+    ],
+    "subjectIds": [
+      "97d5d4ca-6712-4b87-a41b-2520af43a52c"
+    ],
+    "subjectNames": [
+      "Eco Explorers Winter Camp"
+    ],
+    "seqNo": 87,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.615Z"
+  },
+  {
+    "id": "029f4c54-9a8a-4dec-9398-93a9607773c2",
+    "name": "Spell-Gate Level 3 Series 2  Spelling Words",
+    "levelIds": [
+      "cb9e3945-7f8b-43fd-b6cc-6cbafd3e3431"
+    ],
+    "levelNames": [
+      "After School Level 3"
+    ],
+    "subjectIds": [
+      "e308cc0b-c281-4c1e-ba4d-431e148f8f6e"
+    ],
+    "subjectNames": [
+      "Spelling & Vocabulary Level 3"
+    ],
+    "seqNo": 88,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.615Z"
+  },
+  {
+    "id": "702ee309-9639-4816-bd19-c14614413148",
+    "name": "Spell-Gate Level 2 - Series 2 Spelling Words",
+    "levelIds": [
+      "ada29e09-e6c2-4739-b50d-6134d625ea0d"
+    ],
+    "levelNames": [
+      "After School Level 2"
+    ],
+    "subjectIds": [
+      "92ac36bc-c091-4735-a5ec-92651d8518d3"
+    ],
+    "subjectNames": [
+      "Spelling & Vocabulary Level 2"
+    ],
+    "seqNo": 89,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.615Z"
+  },
+  {
+    "id": "d68d3472-b78c-43ef-b2bc-75fd6e5644fc",
+    "name": "Thanksgiving  Lessons",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "78133e3a-fb80-4f2c-b8eb-a5b8d260dc53",
+      "7f67648e-9fda-4706-8baf-8048c48a4e2e"
+    ],
+    "subjectNames": [
+      "Awaken the Artist In Every Kid Level 1",
+      "Thanksgiving Level 1"
+    ],
+    "seqNo": 90,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.615Z"
+  },
+  {
+    "id": "e34e6cc7-62ec-445d-b157-bbf770708900",
+    "name": "Thanksgiving History",
+    "levelIds": [
+      "4eaf708e-f454-4918-be35-bf21f290e24f"
+    ],
+    "levelNames": [
+      "After School Level 1"
+    ],
+    "subjectIds": [
+      "78133e3a-fb80-4f2c-b8eb-a5b8d260dc53"
+    ],
+    "subjectNames": [
+      "Awaken the Artist In Every Kid Level 1"
+    ],
+    "seqNo": 91,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.615Z"
+  },
+  {
+    "id": "f2d53ca8-3749-471a-9f02-a9f0acb15df9",
+    "name": "Revised Teaching Schedules 2026",
+    "levelIds": [
+      "21d09482-47e3-4024-9e0e-cf7fd7d54758"
+    ],
+    "levelNames": [
+      "Early Preschool"
+    ],
+    "subjectIds": [
+      "151f8a12-85d6-4172-8379-e785575a4cb6"
+    ],
+    "subjectNames": [
+      "Yearly Teaching Schedules Early Preschool"
+    ],
+    "seqNo": 92,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.615Z"
+  },
+  {
+    "id": "449df502-e0e5-460b-a592-2f87882a7f45",
+    "name": "Hands On Science With Miss Rennu for EPS Level",
+    "levelIds": [
+      "21d09482-47e3-4024-9e0e-cf7fd7d54758"
+    ],
+    "levelNames": [
+      "Early Preschool"
+    ],
+    "subjectIds": [
+      "e546d8f2-7ca4-4672-9204-5e97ca4e707f"
+    ],
+    "subjectNames": [
+      "Hands On Science With Miss Rennu -EPS"
+    ],
+    "seqNo": 93,
+    "status": "Active",
+    "createdAt": "2026-08-19T10:36:38.615Z"
+  }
+]

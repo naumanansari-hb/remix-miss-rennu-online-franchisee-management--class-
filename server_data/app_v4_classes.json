@@ -1,0 +1,68 @@
+[
+  {
+    "id": "class-1",
+    "name": "Infant and Toddler",
+    "seqNo": 1,
+    "status": "Active"
+  },
+  {
+    "id": "class-2",
+    "name": "Toddler 18 months - 30 months",
+    "seqNo": 2,
+    "status": "Active"
+  },
+  {
+    "id": "class-3",
+    "name": "Terrific Two's",
+    "seqNo": 3,
+    "status": "Active"
+  },
+  {
+    "id": "class-4",
+    "name": "Early Preschool",
+    "seqNo": 4,
+    "status": "Active"
+  },
+  {
+    "id": "class-5",
+    "name": "Preschool",
+    "seqNo": 5,
+    "status": "Active"
+  },
+  {
+    "id": "class-6",
+    "name": "Pre-Kindergarten",
+    "seqNo": 6,
+    "status": "Active"
+  },
+  {
+    "id": "class-7",
+    "name": "Transitional Kindergarten",
+    "seqNo": 7,
+    "status": "Active"
+  },
+  {
+    "id": "class-8",
+    "name": "Enrichment Kindergarten",
+    "seqNo": 8,
+    "status": "Active"
+  },
+  {
+    "id": "class-9",
+    "name": "After School Level 1",
+    "seqNo": 9,
+    "status": "Active"
+  },
+  {
+    "id": "class-10",
+    "name": "After School Level 2",
+    "seqNo": 10,
+    "status": "Active"
+  },
+  {
+    "id": "class-11",
+    "name": "After School Level 3",
+    "seqNo": 11,
+    "status": "Active"
+  }
+]

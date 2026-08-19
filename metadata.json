@@ -1,0 +1,8 @@
+{
+  "name": "Remix Miss Rennu Online Franchisee Management (class)",
+  "description": "Administrative franchisee management portal for Miss Rennu Online with centre management, status tracking, and education theme background.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

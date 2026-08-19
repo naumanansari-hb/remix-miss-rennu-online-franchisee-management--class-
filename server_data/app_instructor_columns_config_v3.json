@@ -1,0 +1,65 @@
+[
+  {
+    "key": "fullName",
+    "label": "Instructor Name",
+    "visible": true,
+    "sortable": true,
+    "width": "170px"
+  },
+  {
+    "key": "email",
+    "label": "Instructor Email",
+    "visible": true,
+    "sortable": true,
+    "width": "200px"
+  },
+  {
+    "key": "username",
+    "label": "Username",
+    "visible": true,
+    "sortable": true,
+    "width": "140px"
+  },
+  {
+    "key": "password",
+    "label": "Password",
+    "visible": true,
+    "sortable": false,
+    "width": "140px"
+  },
+  {
+    "key": "franchiseName",
+    "label": "Franchise Name",
+    "visible": true,
+    "sortable": true,
+    "width": "190px"
+  },
+  {
+    "key": "franchiseEmail",
+    "label": "Franchise Email",
+    "visible": true,
+    "sortable": true,
+    "width": "180px"
+  },
+  {
+    "key": "level",
+    "label": "Level",
+    "visible": true,
+    "sortable": false,
+    "width": "260px"
+  },
+  {
+    "key": "phoneNumber",
+    "label": "Phone Number",
+    "visible": true,
+    "sortable": true,
+    "width": "130px"
+  },
+  {
+    "key": "status",
+    "label": "Status",
+    "visible": true,
+    "sortable": true,
+    "width": "80px"
+  }
+]

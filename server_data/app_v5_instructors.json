@@ -1,0 +1,24 @@
+[
+  {
+    "fullName": "HB Instructor",
+    "email": "hbinternalmail@gmail.com",
+    "username": "HBInstructor",
+    "password": "Inst$zTk24Z",
+    "franchiseId": "1",
+    "franchiseName": "HB Franchise",
+    "franchiseEmail": "divyesh.vyas@hiddenbrains.in",
+    "level": "Infant and Toddler, Preschool, Early Preschool",
+    "phoneNumber": "",
+    "loginMethod": "geofencing",
+    "geolocation": {
+      "latitude": 37.775922,
+      "longitude": -122.412415,
+      "radius": 50,
+      "address": "1234, Howard Street, West SoMa, Civic Center, South of Market, San Francisco, California, 94103, United States"
+    },
+    "address": "",
+    "status": "Active",
+    "createdAt": "2026-08-19",
+    "id": "1"
+  }
+]

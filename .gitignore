@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Local scratch scripts
+import-data.js
+refactor.js
+
+# Ensure server_data (test data) is tracked for deployment
+!server_data/
