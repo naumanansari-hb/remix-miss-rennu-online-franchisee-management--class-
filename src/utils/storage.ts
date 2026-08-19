@@ -36,7 +36,15 @@ export function usePersistentState<T>(
 ): [T, Dispatch<SetStateAction<T>>] {
   const [state, setState] = useState<T>(() => {
     const fallback = typeof initialValue === 'function' ? (initialValue as () => T)() : initialValue;
-    return loadStoredData<T>(key, fallback);
+    const stored = loadStoredData<T>(key, fallback);
+    
+    // Intelligently bypass empty cache to force loading newly seeded test data
+    if (Array.isArray(stored) && stored.length === 0 && Array.isArray(fallback) && fallback.length > 0) {
+      saveStoredData(key, fallback);
+      return fallback;
+    }
+    
+    return stored;
   });
 
   const isFirstMount = useRef(true);
