@@ -37,6 +37,83 @@ import blogBullyImg from '../../../assets/images/blog_bully_1786443025460.jpg';
 import blogFeedingImg from '../../../assets/images/blog_feeding_1786443047526.jpg';
 
 // =========================================================================
+// Helper Component: Searchable Subject Dropdown
+// =========================================================================
+const SearchableSubjectDropdown: React.FC<{
+  options: string[];
+  value: string;
+  onChange: (val: string) => void;
+}> = ({ options, value, onChange }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [search, setSearch] = useState('');
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Close when clicking outside
+  React.useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const filteredOptions = useMemo(() => {
+    return options.filter((opt) => opt.toLowerCase().includes(search.toLowerCase()));
+  }, [options, search]);
+
+  return (
+    <div className="relative" ref={dropdownRef}>
+      <div 
+        className="border border-gray-300 rounded-xs px-2.5 py-1 text-xs w-48 sm:w-56 bg-white cursor-pointer flex justify-between items-center h-[26px]"
+        onClick={() => setIsOpen(!isOpen)}
+      >
+        <span className="truncate text-gray-700">{value || 'All Subjects'}</span>
+        <ChevronDown className="w-3.5 h-3.5 text-gray-500" />
+      </div>
+
+      {isOpen && (
+        <div className="absolute z-50 top-full left-0 mt-1 w-48 sm:w-56 bg-white border border-gray-200 rounded-xs shadow-lg max-h-60 flex flex-col">
+          <div className="p-1.5 border-b border-gray-100">
+            <input
+              type="text"
+              className="w-full text-xs px-2 py-1.5 bg-gray-50 border border-gray-200 rounded-xs focus:outline-none"
+              placeholder="Search subjects..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onClick={(e) => e.stopPropagation()}
+            />
+          </div>
+          <div className="overflow-y-auto">
+            <div 
+              className={`px-3 py-1.5 text-xs cursor-pointer hover:bg-gray-50 ${!value ? 'bg-blue-50/50 font-medium text-[#0054a6]' : 'text-gray-700'}`}
+              onClick={() => { onChange(''); setIsOpen(false); setSearch(''); }}
+            >
+              All Subjects
+            </div>
+            {filteredOptions.length === 0 ? (
+              <div className="px-3 py-2 text-xs text-gray-500 text-center">No subjects found</div>
+            ) : (
+              filteredOptions.map((opt) => (
+                <div 
+                  key={opt}
+                  className={`px-3 py-1.5 text-xs cursor-pointer hover:bg-gray-50 truncate ${value === opt ? 'bg-blue-50/50 font-medium text-[#0054a6]' : 'text-gray-700'}`}
+                  onClick={() => { onChange(opt); setIsOpen(false); setSearch(''); }}
+                  title={opt}
+                >
+                  {opt}
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+// =========================================================================
 // 1. ABOUT US VIEW (Screenshot 1)
 // =========================================================================
 export const FranchiseeAboutView: React.FC<{
@@ -507,6 +584,10 @@ export const FranchiseeLevelsView: React.FC<{
   const searchInputRef = useRef<HTMLInputElement>(null);
   const lessonSearchInputRef = useRef<HTMLInputElement>(null);
 
+  const [selectedSubject, setSelectedSubject] = useState<string>('');
+
+
+
   // Sync selected level if initialSelectedLevelId changes (e.g. from Dashboard click)
   React.useEffect(() => {
     if (initialSelectedLevelId) {
@@ -560,6 +641,21 @@ export const FranchiseeLevelsView: React.FC<{
     });
   };
 
+  const availableSubjects = useMemo(() => {
+    const subjects = new Set<string>();
+    const targetLevels = selectedLevel ? [selectedLevel] : levels;
+
+    targetLevels.forEach(level => {
+      const levelLessons = getLessonsForLevel(level);
+      levelLessons.forEach(lesson => {
+        if (lesson.subjectNames) {
+          lesson.subjectNames.forEach(s => subjects.add(s.trim()));
+        }
+      });
+    });
+    return Array.from(subjects).sort((a, b) => a.localeCompare(b));
+  }, [levels, selectedLevel]);
+
   const toggleLesson = (id: string) => {
     setExpandedLessonIds((prev) => {
       const next = new Set(prev);
@@ -572,16 +668,29 @@ export const FranchiseeLevelsView: React.FC<{
     });
   };
 
-  // Filter levels strictly by level name based on search term
+  // Filter levels strictly by level name based on search term AND selected subject
   const filteredLevels = useMemo(() => {
     const rawTerm = searchTerm.trim().toLowerCase();
-    if (!rawTerm) return levels;
-
+    
     return levels.filter((level) => {
-      const levelName = (level.name || '').toLowerCase();
-      return levelName.includes(rawTerm);
+      // 1. Search term filter
+      if (rawTerm) {
+        const levelName = (level.name || '').toLowerCase();
+        if (!levelName.includes(rawTerm)) return false;
+      }
+      
+      // 2. Subject filter
+      if (selectedSubject) {
+        const levelLessons = getLessonsForLevel(level);
+        const hasMatchingSubject = levelLessons.some(lesson => 
+          lesson.subjectNames?.some(s => s.trim() === selectedSubject)
+        );
+        if (!hasMatchingSubject) return false;
+      }
+      
+      return true;
     });
-  }, [levels, searchTerm]);
+  }, [levels, searchTerm, selectedSubject]);
 
   // Pagination calculation
   const totalRecords = filteredLevels.length;
@@ -619,8 +728,11 @@ export const FranchiseeLevelsView: React.FC<{
     const levelLessons = getLessonsForLevel(selectedLevel);
     const filteredLessons = levelLessons.filter((lesson) => {
       const term = lessonSearchTerm.trim().toLowerCase();
-      if (!term) return true;
-      return (lesson.name || '').toLowerCase().includes(term);
+      if (term && !(lesson.name || '').toLowerCase().includes(term)) return false;
+      
+      if (selectedSubject && !lesson.subjectNames?.some(s => s.trim() === selectedSubject)) return false;
+      
+      return true;
     });
 
     return (
@@ -638,54 +750,62 @@ export const FranchiseeLevelsView: React.FC<{
             )}
           </div>
 
-          {/* Lesson Search Box matching portal style */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (lessonSearchInputRef.current) {
-                lessonSearchInputRef.current.focus();
-              }
-            }}
-            className="flex items-center w-full sm:w-auto"
-          >
-            <div className="relative flex items-center w-full sm:w-auto">
-              <input
-                ref={lessonSearchInputRef}
-                type="text"
-                value={lessonSearchTerm}
-                onChange={(e) => setLessonSearchTerm(e.target.value)}
-                placeholder="Search lessons by name..."
-                className="border border-gray-300 rounded-l-xs px-2.5 py-1 text-xs w-full sm:w-60 focus:outline-none focus:border-gray-400 pr-6"
-              />
-              {lessonSearchTerm && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLessonSearchTerm('');
-                    if (lessonSearchInputRef.current) {
-                      lessonSearchInputRef.current.focus();
-                    }
-                  }}
-                  className="absolute right-1.5 text-gray-400 hover:text-gray-700 text-xs p-0.5 cursor-pointer"
-                  title="Clear search"
-                >
-                  <X className="w-3 h-3" />
-                </button>
-              )}
-            </div>
-            <button
-              type="submit"
-              onClick={() => {
+          <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto mt-2 sm:mt-0">
+            <SearchableSubjectDropdown 
+              options={availableSubjects} 
+              value={selectedSubject} 
+              onChange={setSelectedSubject} 
+            />
+
+            {/* Lesson Search Box matching portal style */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
                 if (lessonSearchInputRef.current) {
                   lessonSearchInputRef.current.focus();
                 }
               }}
-              className="bg-[#5c7567] hover:bg-[#4c6356] active:bg-[#3d5145] text-white px-2.5 py-1.5 rounded-r-xs transition-colors cursor-pointer flex items-center justify-center shrink-0"
-              title="Search lessons"
+              className="flex items-center w-full sm:w-auto"
             >
-              <Search className="w-3.5 h-3.5" />
-            </button>
-          </form>
+              <div className="relative flex items-center w-full sm:w-auto">
+                <input
+                  ref={lessonSearchInputRef}
+                  type="text"
+                  value={lessonSearchTerm}
+                  onChange={(e) => setLessonSearchTerm(e.target.value)}
+                  placeholder="Search lessons by name..."
+                  className="border border-gray-300 rounded-l-xs px-2.5 py-1 text-xs w-full sm:w-60 focus:outline-none focus:border-gray-400 pr-6"
+                />
+                {lessonSearchTerm && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLessonSearchTerm('');
+                      if (lessonSearchInputRef.current) {
+                        lessonSearchInputRef.current.focus();
+                      }
+                    }}
+                    className="absolute right-1.5 text-gray-400 hover:text-gray-700 text-xs p-0.5 cursor-pointer"
+                    title="Clear search"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                )}
+              </div>
+              <button
+                type="submit"
+                onClick={() => {
+                  if (lessonSearchInputRef.current) {
+                    lessonSearchInputRef.current.focus();
+                  }
+                }}
+                className="bg-[#5c7567] hover:bg-[#4c6356] active:bg-[#3d5145] text-white px-2.5 py-1.5 rounded-r-xs transition-colors cursor-pointer flex items-center justify-center shrink-0"
+                title="Search lessons"
+              >
+                <Search className="w-3.5 h-3.5" />
+              </button>
+            </form>
+          </div>
         </div>
 
         {/* If no lessons found for this level at all */}
@@ -696,6 +816,7 @@ export const FranchiseeLevelsView: React.FC<{
               onClick={() => {
                 setSelectedLevel(null);
                 setLessonSearchTerm('');
+                setSelectedSubject('');
               }}
               className="text-[#0054a6] hover:underline text-xs inline-flex items-center gap-1 cursor-pointer font-medium"
             >
@@ -714,6 +835,7 @@ export const FranchiseeLevelsView: React.FC<{
               type="button"
               onClick={() => {
                 setLessonSearchTerm('');
+                setSelectedSubject('');
                 if (lessonSearchInputRef.current) {
                   lessonSearchInputRef.current.focus();
                 }
@@ -1106,48 +1228,59 @@ export const FranchiseeLevelsView: React.FC<{
               </div>
 
               {/* Search Box with dark greenish Search Button matching screenshot */}
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (searchInputRef.current) {
-                    searchInputRef.current.focus();
-                  }
-                }}
-                className="flex items-center"
-              >
-                <div className="relative flex items-center">
-                  <input
-                    ref={searchInputRef}
-                    type="text"
-                    value={searchTerm}
-                    onChange={(e) => handleSearchChange(e.target.value)}
-                    placeholder="Search..."
-                    className="border border-gray-300 rounded-l-xs px-2.5 py-1 text-xs w-48 sm:w-56 focus:outline-none focus:border-gray-400 pr-6"
-                  />
-                  {searchTerm && (
-                    <button
-                      type="button"
-                      onClick={handleClearSearch}
-                      className="absolute right-1.5 text-gray-400 hover:text-gray-700 text-xs p-0.5 cursor-pointer"
-                      title="Clear search"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  )}
-                </div>
-                <button
-                  type="submit"
-                  onClick={() => {
+              <div className="flex flex-wrap items-center gap-2 mt-2 sm:mt-0">
+                <SearchableSubjectDropdown 
+                  options={availableSubjects} 
+                  value={selectedSubject} 
+                  onChange={(val) => {
+                    setSelectedSubject(val);
+                    setCurrentPage(1);
+                  }}
+                />
+
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
                     if (searchInputRef.current) {
                       searchInputRef.current.focus();
                     }
                   }}
-                  className="bg-[#5c7567] hover:bg-[#4c6356] active:bg-[#3d5145] text-white px-2.5 py-1.5 rounded-r-xs transition-colors cursor-pointer flex items-center justify-center"
-                  title="Search"
+                  className="flex items-center"
                 >
-                  <Search className="w-3.5 h-3.5" />
-                </button>
-              </form>
+                  <div className="relative flex items-center">
+                    <input
+                      ref={searchInputRef}
+                      type="text"
+                      value={searchTerm}
+                      onChange={(e) => handleSearchChange(e.target.value)}
+                      placeholder="Search..."
+                      className="border border-gray-300 rounded-l-xs px-2.5 py-1 text-xs w-48 sm:w-56 focus:outline-none focus:border-gray-400 pr-6"
+                    />
+                    {searchTerm && (
+                      <button
+                        type="button"
+                        onClick={handleClearSearch}
+                        className="absolute right-1.5 text-gray-400 hover:text-gray-700 text-xs p-0.5 cursor-pointer"
+                        title="Clear search"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    )}
+                  </div>
+                  <button
+                    type="submit"
+                    onClick={() => {
+                      if (searchInputRef.current) {
+                        searchInputRef.current.focus();
+                      }
+                    }}
+                    className="bg-[#5c7567] hover:bg-[#4c6356] active:bg-[#3d5145] text-white px-2.5 py-1.5 rounded-r-xs transition-colors cursor-pointer flex items-center justify-center"
+                    title="Search"
+                  >
+                    <Search className="w-3.5 h-3.5" />
+                  </button>
+                </form>
+              </div>
             </div>
 
             {/* Table Content matching screenshot */}
@@ -1175,6 +1308,7 @@ export const FranchiseeLevelsView: React.FC<{
                             onClick={() => {
                               setSelectedLevel(level);
                               setLessonSearchTerm('');
+                              setSelectedSubject('');
                             }}
                             className="text-[#0054a6] hover:underline text-[12.5px] font-normal text-left cursor-pointer transition-colors block"
                           >

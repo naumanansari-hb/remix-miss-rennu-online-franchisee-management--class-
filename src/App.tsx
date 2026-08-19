@@ -1736,6 +1736,7 @@ export default function App() {
           <main className="flex-1 p-4 sm:p-6 overflow-x-hidden bg-[#edf1f5]">
             {franchiseeView === 'dashboard' && (
               <FranchiseeHomescreen
+                lessons={lessons}
                 userRole={userRole}
                 currentInstructor={currentInstructor}
                 trainingMaterials={

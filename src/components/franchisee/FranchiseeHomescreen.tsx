@@ -7,7 +7,9 @@ import {
   FranchiseeCentre,
   Instructor,
   TrainingMaterialItem,
+  LessonItem,
 } from '../../types';
+import { ALL_MONTHS, getCurrentMonthFromDate, getAccessibleMonths } from '../../utils/dateLogic';
 import {
   ChevronUp,
   ChevronDown,
@@ -21,6 +23,7 @@ import {
   GraduationCap,
   Sparkles,
   ExternalLink,
+  AlertCircle,
 } from 'lucide-react';
 import { FranchiseeViewType } from './FranchiseeSidebar';
 
@@ -39,6 +42,7 @@ interface FranchiseeHomescreenProps {
   selectedDate?: string;
   onSelectDate?: (date: string) => void;
   onSelectLevel?: (level: FranchiseeLevelSummary) => void;
+  lessons?: LessonItem[];
 }
 
 export const FranchiseeHomescreen: React.FC<FranchiseeHomescreenProps> = ({
@@ -56,12 +60,21 @@ export const FranchiseeHomescreen: React.FC<FranchiseeHomescreenProps> = ({
   selectedDate,
   onSelectDate,
   onSelectLevel,
+  lessons = [],
 }) => {
   const isInstructor = userRole === 'instructor';
 
   // Active training and student scroll offsets
   const [trainingOffset, setTrainingOffset] = useState(0);
   const [studentOffset, setStudentOffset] = useState(0);
+
+  // Month Tabs State
+  const [activeMonthTab, setActiveMonthTab] = useState(getCurrentMonthFromDate(selectedDate));
+  
+  // Sync tab when global date changes
+  React.useEffect(() => {
+    setActiveMonthTab(getCurrentMonthFromDate(selectedDate));
+  }, [selectedDate]);
 
   // Selected item modal for reading full blog, level, or training material info
   const [selectedBlog, setSelectedBlog] = useState<BlogItem | null>(null);
@@ -89,6 +102,25 @@ export const FranchiseeHomescreen: React.FC<FranchiseeHomescreenProps> = ({
       setSelectedTrainingModal(item);
     }
   };
+
+  const accessibleMonths = getAccessibleMonths(selectedDate);
+  const isTabAccessible = accessibleMonths.includes(activeMonthTab);
+
+  // Filter levels for the active month tab
+  const activeMonthLevels = useMemo(() => {
+    if (!isTabAccessible) return [];
+    return levels.filter((lvl) => {
+      // Check if this level has at least one lesson assigned to activeMonthTab
+      return lessons.some((lesson) => {
+        const matchClass =
+          (lvl.id && lesson.levelIds?.includes(lvl.id)) ||
+          (lesson.levelNames && lvl.title && lesson.levelNames.some((cn) => cn.toLowerCase().trim() === lvl.title.toLowerCase().trim()));
+        if (!matchClass) return false;
+        
+        return lesson.monthsSelected?.includes(activeMonthTab);
+      });
+    });
+  }, [levels, lessons, activeMonthTab, isTabAccessible]);
 
   return (
     <div className="w-full space-y-5 pb-12">
@@ -209,25 +241,54 @@ export const FranchiseeHomescreen: React.FC<FranchiseeHomescreenProps> = ({
                 <h2 className="text-[#2b3a4a] text-base font-bold tracking-tight">Level</h2>
               </div>
               <span className="text-xs font-semibold text-[#2b3a4a] bg-[#fde68a] px-2.5 py-0.5 rounded-full border border-[#f59e0b]/30">
-                {levels.length} {levels.length === 1 ? 'Level' : 'Levels'}
+                {activeMonthLevels.length} {activeMonthLevels.length === 1 ? 'Level' : 'Levels'}
               </span>
+            </div>
+
+            {/* Month Tabs */}
+            <div className="flex overflow-x-auto border-b border-gray-200 bg-gray-50 hide-scrollbar">
+              {ALL_MONTHS.map((month) => {
+                const isActive = month === activeMonthTab;
+                return (
+                  <button
+                    key={month}
+                    onClick={() => setActiveMonthTab(month)}
+                    className={`px-3 py-2 text-xs font-medium whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+                      isActive
+                        ? 'border-[#1a56db] text-[#1a56db] bg-blue-50/50'
+                        : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-100/50'
+                    }`}
+                  >
+                    {month.substring(0, 3)}
+                  </button>
+                );
+              })}
             </div>
 
             {/* Level List Content */}
             <div className="p-3.5 flex-1 flex flex-col justify-between relative min-h-[250px]">
               {/* Level Items List */}
-              {levels.length === 0 ? (
+              {!isTabAccessible ? (
+                <div className="flex-1 flex flex-col items-center justify-center text-center space-y-2 py-6">
+                  <div className="w-12 h-12 rounded-full border-2 border-orange-100 bg-orange-50 flex items-center justify-center text-orange-400">
+                    <AlertCircle className="w-6 h-6 stroke-[1.5]" />
+                  </div>
+                  <p className="text-xs font-semibold text-gray-700">
+                    {activeMonthTab} lessons are not yet accessible.
+                  </p>
+                </div>
+              ) : activeMonthLevels.length === 0 ? (
                 <div className="flex-1 flex flex-col items-center justify-center text-center space-y-2 py-6">
                   <div className="w-12 h-12 rounded-full border-2 border-gray-200 bg-gray-50 flex items-center justify-center text-gray-400">
                     <BookOpen className="w-6 h-6 stroke-[1.5]" />
                   </div>
                   <p className="text-xs font-semibold text-gray-700">
-                    No levels currently available.
+                    No levels available for {activeMonthTab}.
                   </p>
                 </div>
               ) : (
                 <div className="max-h-56 overflow-y-auto pr-1 space-y-2 scrollbar-thin">
-                  {levels.map((item, idx) => (
+                  {activeMonthLevels.map((item, idx) => (
                     <div
                       key={item.id}
                       className={`flex items-center justify-between py-1.5 border-b border-gray-100 last:border-b-0 group ${
