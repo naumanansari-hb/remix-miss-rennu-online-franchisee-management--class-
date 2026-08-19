@@ -31,5 +31,8 @@ export const INITIAL_LEVELS: LevelItem[] = levelsData as LevelItem[];
 export const INITIAL_SUBJECTS: SubjectItem[] = subjectsData as SubjectItem[];
 export const INITIAL_TOPICS: TopicItem[] = topicsData as TopicItem[];
 export const INITIAL_LESSONS: LessonItem[] = lessonsData as LessonItem[];
-export const INITIAL_HOMEWORK: HomeworkItem[] = [];
-export const INITIAL_TRAINING_MATERIALS: TrainingMaterialItem[] = [];
+import homeworkData from '../../server_data/app_v5_homework.json';
+import trainingMaterialsData from '../../server_data/app_v5_training_materials.json';
+
+export const INITIAL_HOMEWORK: HomeworkItem[] = homeworkData as HomeworkItem[];
+export const INITIAL_TRAINING_MATERIALS: TrainingMaterialItem[] = trainingMaterialsData as TrainingMaterialItem[];

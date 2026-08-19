@@ -14,5 +14,7 @@ export const AVAILABLE_LEVELS: string[] = [
   'After School Level 3',
 ];
 
-export const INITIAL_FRANCHISEES: FranchiseeCentre[] = [];
+import franchiseesData from '../../server_data/app_v5_franchisees.json';
+
+export const INITIAL_FRANCHISEES: FranchiseeCentre[] = franchiseesData as FranchiseeCentre[];
 
