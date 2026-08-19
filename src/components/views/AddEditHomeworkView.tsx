@@ -20,6 +20,7 @@ import {
   CentreStatus,
 } from '../../types';
 import { MultiSelectDropdown, DropdownOption } from '../common/MultiSelectDropdown';
+import { ALL_MONTHS } from '../../utils/dateLogic';
 
 interface AddEditHomeworkViewProps {
   homework?: HomeworkItem | null;
@@ -38,9 +39,8 @@ interface AddEditHomeworkViewProps {
       topicNames: string[];
       lessonIds: string[];
       lessonNames: string[];
-      startDate: string;
-      endDate: string;
-      recurringNextYear?: boolean;
+      lessonNames: string[];
+      monthsSelected?: string[];
       description?: string;
       videoUrl1?: string;
       videoUrl2?: string;
@@ -72,9 +72,6 @@ export const AddEditHomeworkView: React.FC<AddEditHomeworkViewProps> = ({
   const [selectedSubjectIds, setSelectedSubjectIds] = useState<string[]>([]);
   const [selectedTopicIds, setSelectedTopicIds] = useState<string[]>([]);
   const [selectedLessonIds, setSelectedLessonIds] = useState<string[]>([]);
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
-  const [recurringNextYear, setRecurringNextYear] = useState(false);
   const [description, setDescription] = useState('');
   const [videoUrl1, setVideoUrl1] = useState('');
   const [videoUrl2, setVideoUrl2] = useState('');
@@ -101,9 +98,6 @@ export const AddEditHomeworkView: React.FC<AddEditHomeworkViewProps> = ({
       setSelectedSubjectIds(homework.subjectIds || []);
       setSelectedTopicIds(homework.topicIds || []);
       setSelectedLessonIds(homework.lessonIds || []);
-      setStartDate(homework.startDate || '');
-      setEndDate(homework.endDate || '');
-      setRecurringNextYear(Boolean(homework.recurringNextYear));
       setDescription(homework.description || '');
       setVideoUrl1(homework.videoUrl1 || '');
       setVideoUrl2(homework.videoUrl2 || '');
@@ -113,19 +107,13 @@ export const AddEditHomeworkView: React.FC<AddEditHomeworkViewProps> = ({
       setStatus(homework.status);
       setErrors({});
     } else {
-      const today = new Date().toISOString().slice(0, 10);
-      const nextMonth = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
-        .toISOString()
-        .slice(0, 10);
-
       setName('');
       setSelectedLevelIds([]);
       setSelectedSubjectIds([]);
       setSelectedTopicIds([]);
+      setSelectedSubjectIds([]);
+      setSelectedTopicIds([]);
       setSelectedLessonIds([]);
-      setStartDate(today);
-      setEndDate(nextMonth);
-      setRecurringNextYear(false);
       setDescription('');
       setVideoUrl1('');
       setVideoUrl2('');
@@ -136,7 +124,23 @@ export const AddEditHomeworkView: React.FC<AddEditHomeworkViewProps> = ({
       setActionAfter('Stay');
       setErrors({});
     }
-  }, [homework, levels, subjects, levels, topics, lessons]);
+  }, [homework, levels, subjects, topics, lessons]);
+
+  const selectedMonths = React.useMemo(() => {
+    const months = new Set<string>();
+    selectedLessonIds.forEach((id) => {
+      const lesson = lessons.find((l) => l.id === id);
+      if (lesson?.monthsSelected) {
+        lesson.monthsSelected.forEach((m) => months.add(m));
+      }
+    });
+    return Array.from(months);
+  }, [selectedLessonIds, lessons]);
+
+  const monthOptions: DropdownOption[] = ALL_MONTHS.map((m) => ({
+    id: m,
+    label: m,
+  }));
 
   const levelsSource = levels && levels.length > 0 ? levels : levels || [];
   const levelOptions: DropdownOption[] = levelsSource.map((l) => ({
@@ -230,12 +234,6 @@ export const AddEditHomeworkView: React.FC<AddEditHomeworkViewProps> = ({
     if (selectedLessonIds.length === 0) {
       newErrors.lessonIds = 'Please select lesson.';
     }
-    if (!startDate) {
-      newErrors.startDate = 'Please choose a start date.';
-    }
-    if (!endDate) {
-      newErrors.endDate = 'Please choose an end date.';
-    }
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -267,10 +265,8 @@ export const AddEditHomeworkView: React.FC<AddEditHomeworkViewProps> = ({
         topicIds: selectedTopicIds,
         topicNames,
         lessonIds: selectedLessonIds,
-        lessonNames,
-        startDate,
-        endDate,
-        recurringNextYear,
+        lessonNames: lessonNames,
+        monthsSelected: selectedMonths,
         description: description.trim(),
         videoUrl1: videoUrl1.trim(),
         videoUrl2: videoUrl2.trim(),
@@ -471,72 +467,23 @@ export const AddEditHomeworkView: React.FC<AddEditHomeworkViewProps> = ({
               </div>
             </div>
 
-            {/* Start Date */}
+            {/* Read-Only Months Dropdown */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-start">
               <label className="md:col-span-3 text-[#334155] font-medium pt-1.5">
-                Start Date <span className="text-red-500">*</span>
+                Month(s)
               </label>
               <div className="md:col-span-9 relative">
-                <input
-                  type="date"
-                  value={startDate}
-                  onChange={(e) => {
-                    setStartDate(e.target.value);
-                    if (errors.startDate) {
-                      setErrors((prev) => ({ ...prev, startDate: '' }));
-                    }
-                  }}
-                  className={`w-full bg-white border ${
-                    errors.startDate ? 'border-red-500 ring-1 ring-red-400' : 'border-[#ced4da]'
-                  } px-3 py-1.5 rounded-xs text-[13px] focus:outline-hidden focus:ring-1 focus:ring-[#0054a6]`}
+                <MultiSelectDropdown
+                  options={monthOptions}
+                  selectedIds={selectedMonths}
+                  onChange={() => {}} // Disabled, so no change handler needed
+                  placeholder="No months derived from lessons"
+                  isMulti={true}
+                  disabled={true}
                 />
-                {errors.startDate && (
-                  <span className="text-red-500 text-xs mt-1 block font-normal">
-                    {errors.startDate}
-                  </span>
-                )}
-              </div>
-            </div>
-
-            {/* End Date */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-start">
-              <label className="md:col-span-3 text-[#334155] font-medium pt-1.5">
-                End Date <span className="text-red-500">*</span>
-              </label>
-              <div className="md:col-span-9 relative">
-                <input
-                  type="date"
-                  value={endDate}
-                  onChange={(e) => {
-                    setEndDate(e.target.value);
-                    if (errors.endDate) {
-                      setErrors((prev) => ({ ...prev, endDate: '' }));
-                    }
-                  }}
-                  className={`w-full bg-white border ${
-                    errors.endDate ? 'border-red-500 ring-1 ring-red-400' : 'border-[#ced4da]'
-                  } px-3 py-1.5 rounded-xs text-[13px] focus:outline-hidden focus:ring-1 focus:ring-[#0054a6]`}
-                />
-                {errors.endDate && (
-                  <span className="text-red-500 text-xs mt-1 block font-normal">
-                    {errors.endDate}
-                  </span>
-                )}
-              </div>
-            </div>
-
-            {/* Checkbox - Recurring in following year(s) */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
-              <div className="md:col-start-4 md:col-span-9 flex items-center gap-2">
-                <label className="flex items-center gap-2 cursor-pointer text-[#334155] text-[13px] select-none">
-                  <input
-                    type="checkbox"
-                    checked={recurringNextYear}
-                    onChange={(e) => setRecurringNextYear(e.target.checked)}
-                    className="w-4 h-4 text-[#0054a6] rounded-xs border-[#ced4da] focus:ring-0 cursor-pointer"
-                  />
-                  <span>Recurring in following year(s)</span>
-                </label>
+                <span className="text-gray-400 text-[11px] italic mt-1 block">
+                  * Derived automatically from the selected lessons.
+                </span>
               </div>
             </div>
 

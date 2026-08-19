@@ -215,9 +215,7 @@ export interface HomeworkItem {
   audioFileName?: string;
   htmlZip1Name?: string;
   htmlZip2Name?: string;
-  startDate: string;
-  endDate: string;
-  recurringNextYear?: boolean;
+  monthsSelected?: string[];
   status: CentreStatus;
   createdAt?: string;
 }

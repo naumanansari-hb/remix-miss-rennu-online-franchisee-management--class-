@@ -1585,9 +1585,7 @@ export default function App() {
       topicNames: string[];
       lessonIds: string[];
       lessonNames: string[];
-      startDate: string;
-      endDate: string;
-      recurringNextYear?: boolean;
+      monthsSelected?: string[];
       description?: string;
       videoUrl1?: string;
       videoUrl2?: string;

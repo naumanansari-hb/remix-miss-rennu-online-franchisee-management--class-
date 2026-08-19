@@ -37,13 +37,16 @@ import blogBullyImg from '../../../assets/images/blog_bully_1786443025460.jpg';
 import blogFeedingImg from '../../../assets/images/blog_feeding_1786443047526.jpg';
 
 // =========================================================================
-// Helper Component: Searchable Subject Dropdown
+// Helper Component: Searchable Dropdown (for Subject, Topic, etc)
 // =========================================================================
-const SearchableSubjectDropdown: React.FC<{
+const SearchableDropdown: React.FC<{
   options: string[];
   value: string;
   onChange: (val: string) => void;
-}> = ({ options, value, onChange }) => {
+  defaultLabel?: string;
+  placeholder?: string;
+  disabled?: boolean;
+}> = ({ options, value, onChange, defaultLabel = 'All Options', placeholder = 'Search...', disabled = false }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState('');
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -66,20 +69,20 @@ const SearchableSubjectDropdown: React.FC<{
   return (
     <div className="relative" ref={dropdownRef}>
       <div 
-        className="border border-gray-300 rounded-xs px-2.5 py-1 text-xs w-48 sm:w-56 bg-white cursor-pointer flex justify-between items-center h-[26px]"
-        onClick={() => setIsOpen(!isOpen)}
+        className={`border rounded-xs px-2.5 py-1 text-xs w-48 sm:w-56 bg-white flex justify-between items-center h-[26px] ${disabled ? 'border-gray-200 bg-gray-50 text-gray-400 cursor-not-allowed' : 'border-gray-300 cursor-pointer text-gray-700'}`}
+        onClick={() => !disabled && setIsOpen(!isOpen)}
       >
-        <span className="truncate text-gray-700">{value || 'All Subjects'}</span>
-        <ChevronDown className="w-3.5 h-3.5 text-gray-500" />
+        <span className="truncate">{value || defaultLabel}</span>
+        <ChevronDown className={`w-3.5 h-3.5 ${disabled ? 'text-gray-300' : 'text-gray-500'}`} />
       </div>
 
-      {isOpen && (
+      {isOpen && !disabled && (
         <div className="absolute z-50 top-full left-0 mt-1 w-48 sm:w-56 bg-white border border-gray-200 rounded-xs shadow-lg max-h-60 flex flex-col">
           <div className="p-1.5 border-b border-gray-100">
             <input
               type="text"
               className="w-full text-xs px-2 py-1.5 bg-gray-50 border border-gray-200 rounded-xs focus:outline-none"
-              placeholder="Search subjects..."
+              placeholder={placeholder}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               onClick={(e) => e.stopPropagation()}
@@ -90,10 +93,10 @@ const SearchableSubjectDropdown: React.FC<{
               className={`px-3 py-1.5 text-xs cursor-pointer hover:bg-gray-50 ${!value ? 'bg-blue-50/50 font-medium text-[#0054a6]' : 'text-gray-700'}`}
               onClick={() => { onChange(''); setIsOpen(false); setSearch(''); }}
             >
-              All Subjects
+              {defaultLabel}
             </div>
             {filteredOptions.length === 0 ? (
-              <div className="px-3 py-2 text-xs text-gray-500 text-center">No subjects found</div>
+              <div className="px-3 py-2 text-xs text-gray-500 text-center">No options found</div>
             ) : (
               filteredOptions.map((opt) => (
                 <div 
@@ -585,6 +588,7 @@ export const FranchiseeLevelsView: React.FC<{
   const lessonSearchInputRef = useRef<HTMLInputElement>(null);
 
   const [selectedSubject, setSelectedSubject] = useState<string>('');
+  const [selectedTopic, setSelectedTopic] = useState<string>('');
 
 
 
@@ -656,6 +660,26 @@ export const FranchiseeLevelsView: React.FC<{
     return Array.from(subjects).sort((a, b) => a.localeCompare(b));
   }, [levels, selectedLevel]);
 
+  const availableTopics = useMemo(() => {
+    if (!selectedSubject) return [];
+    
+    const topics = new Set<string>();
+    const targetLevels = selectedLevel ? [selectedLevel] : levels;
+
+    targetLevels.forEach(level => {
+      const levelLessons = getLessonsForLevel(level);
+      levelLessons.forEach(lesson => {
+        // Only include topics for lessons that match the selected subject
+        if (lesson.subjectNames && lesson.subjectNames.some(s => s.trim() === selectedSubject)) {
+          if (lesson.topicNames) {
+            lesson.topicNames.forEach(t => topics.add(t.trim()));
+          }
+        }
+      });
+    });
+    return Array.from(topics).sort((a, b) => a.localeCompare(b));
+  }, [levels, selectedLevel, selectedSubject]);
+
   const toggleLesson = (id: string) => {
     setExpandedLessonIds((prev) => {
       const next = new Set(prev);
@@ -686,6 +710,15 @@ export const FranchiseeLevelsView: React.FC<{
           lesson.subjectNames?.some(s => s.trim() === selectedSubject)
         );
         if (!hasMatchingSubject) return false;
+      }
+      
+      // 3. Topic filter
+      if (selectedTopic) {
+        const levelLessons = getLessonsForLevel(level);
+        const hasMatchingTopic = levelLessons.some(lesson => 
+          lesson.topicNames?.some(t => t.trim() === selectedTopic)
+        );
+        if (!hasMatchingTopic) return false;
       }
       
       return true;
@@ -732,6 +765,8 @@ export const FranchiseeLevelsView: React.FC<{
       
       if (selectedSubject && !lesson.subjectNames?.some(s => s.trim() === selectedSubject)) return false;
       
+      if (selectedTopic && !lesson.topicNames?.some(t => t.trim() === selectedTopic)) return false;
+      
       return true;
     });
 
@@ -751,10 +786,24 @@ export const FranchiseeLevelsView: React.FC<{
           </div>
 
           <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto mt-2 sm:mt-0">
-            <SearchableSubjectDropdown 
+            <SearchableDropdown 
               options={availableSubjects} 
               value={selectedSubject} 
-              onChange={setSelectedSubject} 
+              onChange={(val) => {
+                setSelectedSubject(val);
+                setSelectedTopic('');
+              }} 
+              defaultLabel="All Subjects"
+              placeholder="Search subjects..."
+            />
+            
+            <SearchableDropdown 
+              options={availableTopics} 
+              value={selectedTopic} 
+              onChange={setSelectedTopic} 
+              defaultLabel="All Topics"
+              placeholder="Search topics..."
+              disabled={!selectedSubject}
             />
 
             {/* Lesson Search Box matching portal style */}
@@ -805,6 +854,20 @@ export const FranchiseeLevelsView: React.FC<{
                 <Search className="w-3.5 h-3.5" />
               </button>
             </form>
+
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setSelectedLevel(null);
+                setLessonSearchTerm('');
+                setSelectedSubject('');
+                setSelectedTopic('');
+              }}
+              className="text-gray-600 border border-gray-300 hover:bg-gray-100 text-xs font-medium flex items-center justify-center gap-1 cursor-pointer rounded-xs px-2.5 py-1.5 transition-colors ml-1"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Back
+            </button>
           </div>
         </div>
 
@@ -817,6 +880,7 @@ export const FranchiseeLevelsView: React.FC<{
                 setSelectedLevel(null);
                 setLessonSearchTerm('');
                 setSelectedSubject('');
+                setSelectedTopic('');
               }}
               className="text-[#0054a6] hover:underline text-xs inline-flex items-center gap-1 cursor-pointer font-medium"
             >
@@ -836,6 +900,7 @@ export const FranchiseeLevelsView: React.FC<{
               onClick={() => {
                 setLessonSearchTerm('');
                 setSelectedSubject('');
+                setSelectedTopic('');
                 if (lessonSearchInputRef.current) {
                   lessonSearchInputRef.current.focus();
                 }
@@ -890,25 +955,22 @@ export const FranchiseeLevelsView: React.FC<{
               {/* Beige Header Bar matching screenshot */}
               <div
                 onClick={() => toggleLesson(lesson.id)}
-                className="bg-[#faeed7] hover:bg-[#f6ebd4] px-4 py-2.5 sm:px-5 sm:py-3 flex items-center justify-between cursor-pointer select-none transition-colors"
+                className="bg-[#faeed7] hover:bg-[#f6ebd4] px-4 py-2.5 sm:px-5 sm:py-3 flex items-center justify-between gap-3 cursor-pointer select-none transition-colors"
               >
-                <div className="font-bold text-gray-900 text-xs sm:text-[13.5px] tracking-tight">
+                <div className="font-bold text-gray-900 text-xs sm:text-[13.5px] tracking-tight flex-1">
                   {lesson.name}
                 </div>
 
-                {/* On the top/first item, display "<- Back" as shown in screenshot */}
-                {isFirst && (
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedLevel(null);
-                    }}
-                    className="text-[#0054a6] hover:underline text-xs sm:text-[12.5px] font-normal flex items-center gap-1 cursor-pointer shrink-0 ml-4"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                    Back
-                  </button>
-                )}
+                <div className="flex items-center gap-3 shrink-0 text-right">
+                  <div className="hidden md:flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 text-[11px] sm:text-xs text-gray-600 font-medium">
+                    <span className="truncate max-w-[150px] lg:max-w-[200px]" title={subjectDisplay}>{subjectDisplay}</span>
+                    <span className="hidden sm:inline-block text-gray-300">|</span>
+                    <span className="truncate max-w-[150px] lg:max-w-[200px] text-gray-500 font-normal" title={topicDisplay}>{topicDisplay}</span>
+                  </div>
+
+                  {/* On the top/first item, display "<- Back" as shown in screenshot */}
+                  {/* Removed Back button from here as requested */}
+                </div>
               </div>
 
               {/* Collapsible Content Panel (Screenshot 2) */}
@@ -917,7 +979,7 @@ export const FranchiseeLevelsView: React.FC<{
                   {/* Metadata Fields */}
                   <div className="space-y-1.5 pb-1">
                     <div>
-                      <span className="font-bold text-gray-900">Class : </span>
+                      <span className="font-bold text-gray-900">Level : </span>
                       <span className="text-gray-800">{classDisplay}</span>
                     </div>
                     <div>
@@ -927,10 +989,6 @@ export const FranchiseeLevelsView: React.FC<{
                     <div>
                       <span className="font-bold text-gray-900">Topic : </span>
                       <span className="text-gray-800">{topicDisplay}</span>
-                    </div>
-                    <div>
-                      <span className="font-bold text-gray-900">Level : </span>
-                      <span className="text-gray-800">{levelDisplay}</span>
                     </div>
                     <div className="pt-0.5">
                       <span className="font-bold text-gray-900">Description : </span>
@@ -1229,13 +1287,28 @@ export const FranchiseeLevelsView: React.FC<{
 
               {/* Search Box with dark greenish Search Button matching screenshot */}
               <div className="flex flex-wrap items-center gap-2 mt-2 sm:mt-0">
-                <SearchableSubjectDropdown 
+                <SearchableDropdown 
                   options={availableSubjects} 
                   value={selectedSubject} 
                   onChange={(val) => {
                     setSelectedSubject(val);
+                    setSelectedTopic('');
                     setCurrentPage(1);
                   }}
+                  defaultLabel="All Subjects"
+                  placeholder="Search subjects..."
+                />
+
+                <SearchableDropdown 
+                  options={availableTopics} 
+                  value={selectedTopic} 
+                  onChange={(val) => {
+                    setSelectedTopic(val);
+                    setCurrentPage(1);
+                  }}
+                  defaultLabel="All Topics"
+                  placeholder="Search topics..."
+                  disabled={!selectedSubject}
                 />
 
                 <form
@@ -1288,47 +1361,42 @@ export const FranchiseeLevelsView: React.FC<{
               <table className="w-full text-left border-collapse border border-gray-200">
                 <thead>
                   <tr className="bg-[#f0f3f5] text-gray-800 font-bold text-xs border-b border-gray-200">
-                    <th className="py-2.5 px-3 border-r border-gray-200 w-1/4 min-w-[170px] select-none font-bold">
+                    <th className="py-2.5 px-3 border-r border-gray-200 w-16 text-center select-none font-bold">
+                      Seq
+                    </th>
+                    <th className="py-2.5 px-3 border-r border-gray-200 select-none font-bold">
                       Level
                     </th>
-                    <th className="py-2.5 px-3 select-none font-bold">
-                      Lesson
+                    <th className="py-2.5 px-3 select-none font-bold text-center w-32">
+                      Lessons
                     </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200 text-xs">
-                  {paginatedLevels.map((level) => {
+                  {paginatedLevels.map((level, index) => {
                     const levelLessons = getLessonsForLevel(level);
+                    const seqNumber = (currentPage - 1) * recordsPerPage + index + 1;
 
                     return (
                       <tr key={level.id} className="hover:bg-[#fafbfc] transition-colors">
-                        {/* Level Column with Blue Clickable Link */}
+                        <td className="py-2.5 px-3 align-top border-r border-gray-200 text-center text-gray-600 font-medium">
+                          {seqNumber}
+                        </td>
                         <td className="py-2.5 px-3 align-top border-r border-gray-200 font-normal">
                           <button
                             onClick={() => {
                               setSelectedLevel(level);
                               setLessonSearchTerm('');
                               setSelectedSubject('');
+                              setSelectedTopic('');
                             }}
                             className="text-[#0054a6] hover:underline text-[12.5px] font-normal text-left cursor-pointer transition-colors block"
                           >
                             {level.name}
                           </button>
                         </td>
-
-                        {/* Lesson Column with Stacked Lesson Names */}
-                        <td className="py-2.5 px-3 align-top text-gray-800">
-                          {levelLessons.length > 0 ? (
-                            <div className="space-y-0.5">
-                              {levelLessons.map((lesson) => (
-                                <div key={lesson.id} className="text-[12px] text-gray-800 leading-snug">
-                                  {lesson.name}
-                                </div>
-                              ))}
-                            </div>
-                          ) : (
-                            <span className="text-[11.5px] text-gray-400 italic">No lessons assigned</span>
-                          )}
+                        <td className="py-2.5 px-3 align-top text-gray-800 text-center font-medium">
+                          {levelLessons.length}
                         </td>
                       </tr>
                     );
@@ -1336,7 +1404,7 @@ export const FranchiseeLevelsView: React.FC<{
 
                   {paginatedLevels.length === 0 && (
                     <tr>
-                      <td colSpan={2} className="py-10 text-center text-xs text-gray-500 space-y-2">
+                      <td colSpan={3} className="py-10 text-center text-xs text-gray-500 space-y-2">
                         <div className="text-gray-600 font-medium">
                           No matching levels found for "{searchTerm}".
                         </div>

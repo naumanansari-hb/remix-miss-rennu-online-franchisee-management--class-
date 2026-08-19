@@ -52,14 +52,9 @@ export function getAccessibleMonths(currentDateStr?: string): string[] {
 
   const accessibleMonths = [];
   
-  // Rule: For a school year or simple visibility, we might just allow all past months and current month.
-  // The requirements said: "If the lesson has the same month assigned as currently running month... 
-  // If the lesson has any month assigned which is going to start in next 7 days then again it should be accessible"
-  // It didn't explicitly restrict PAST months, usually past content remains accessible. 
-  // Let's assume all months up to current are accessible.
-  for (let i = 0; i <= currentMonthIdx; i++) {
-    accessibleMonths.push(ALL_MONTHS[i]);
-  }
+  // Rule: Only the current month and (optionally) the next month within 7 days are accessible.
+  // Past months are NOT accessible.
+  accessibleMonths.push(ALL_MONTHS[currentMonthIdx]);
 
   // If next month is within 7 days, it's accessible too
   if (diffDays <= 7 && diffDays > 0) {
