@@ -22,9 +22,14 @@ export const ALL_MONTHS = [
   'December',
 ];
 
-export const INITIAL_LEVELS: LevelItem[] = [];
-export const INITIAL_SUBJECTS: SubjectItem[] = [];
-export const INITIAL_TOPICS: TopicItem[] = [];
-export const INITIAL_LESSONS: LessonItem[] = [];
+import levelsData from '../../server_data/app_v5_levels.json';
+import subjectsData from '../../server_data/app_v5_subjects.json';
+import topicsData from '../../server_data/app_v5_topics.json';
+import lessonsData from '../../server_data/app_v5_lessons.json';
+
+export const INITIAL_LEVELS: LevelItem[] = levelsData as LevelItem[];
+export const INITIAL_SUBJECTS: SubjectItem[] = subjectsData as SubjectItem[];
+export const INITIAL_TOPICS: TopicItem[] = topicsData as TopicItem[];
+export const INITIAL_LESSONS: LessonItem[] = lessonsData as LessonItem[];
 export const INITIAL_HOMEWORK: HomeworkItem[] = [];
 export const INITIAL_TRAINING_MATERIALS: TrainingMaterialItem[] = [];
