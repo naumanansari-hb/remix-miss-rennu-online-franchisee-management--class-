@@ -42,6 +42,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
     'level-listing',
     'subject',
     'subject-listing',
+    'homework',
+    'homework-listing',
+    'add-homework',
+    'edit-homework',
   ].includes(currentView);
 
   const isTopicLessonActive = [
@@ -57,10 +61,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
     'training-materials',
     'add-training-material',
     'edit-training-material',
-    'homework',
-    'homework-listing',
-    'add-homework',
-    'edit-homework',
   ].includes(currentView);
 
   return (
@@ -238,6 +238,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </button>
 
               {/* Level (Legacy / Archived Module - Retrievable) */}
+              {/* 
               <button
                 onClick={() => onSelectView('level-listing')}
                 className={`w-full flex items-center justify-between pl-7 pr-3 py-2 text-left hover:bg-[#e2e8f0] transition-colors ${
@@ -248,6 +249,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
               >
                 <span className="truncate">Level (Legacy)</span>
                 <span className="text-[10px] bg-gray-200 text-gray-600 px-1.5 py-0.5 rounded">Archived</span>
+              </button>
+              */}
+
+              {/* Homework */}
+              <button
+                onClick={() => onSelectView('homework-listing')}
+                className={`w-full flex items-center gap-2.5 pl-7 pr-3 py-2 text-left hover:bg-[#e2e8f0] transition-colors ${
+                  currentView === 'homework' ||
+                  currentView === 'homework-listing' ||
+                  currentView === 'add-homework' ||
+                  currentView === 'edit-homework'
+                    ? 'text-[#0054a6] font-semibold bg-[#e8f0f8] border-l-3 border-l-[#0054a6]'
+                    : 'text-[#444]'
+                }`}
+              >
+                <span className="truncate">Homework</span>
               </button>
             </div>
           )}
@@ -310,7 +327,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               {/* Training Material */}
               <button
                 onClick={() => onSelectView('training-material-listing')}
-                className={`w-full flex items-center gap-2.5 pl-7 pr-3 py-2 text-left hover:bg-[#e2e8f0] transition-colors border-b border-[#eef2f5] ${
+                className={`w-full flex items-center gap-2.5 pl-7 pr-3 py-2 text-left hover:bg-[#e2e8f0] transition-colors ${
                   currentView === 'training-material' ||
                   currentView === 'training-materials' ||
                   currentView === 'training-material-listing' ||
@@ -321,21 +338,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 }`}
               >
                 <span className="truncate">Training Material</span>
-              </button>
-
-              {/* Homework */}
-              <button
-                onClick={() => onSelectView('homework-listing')}
-                className={`w-full flex items-center gap-2.5 pl-7 pr-3 py-2 text-left hover:bg-[#e2e8f0] transition-colors ${
-                  currentView === 'homework' ||
-                  currentView === 'homework-listing' ||
-                  currentView === 'add-homework' ||
-                  currentView === 'edit-homework'
-                    ? 'text-[#0054a6] font-semibold bg-[#e8f0f8] border-l-3 border-l-[#0054a6]'
-                    : 'text-[#444]'
-                }`}
-              >
-                <span className="truncate">Homework</span>
               </button>
             </div>
           )}

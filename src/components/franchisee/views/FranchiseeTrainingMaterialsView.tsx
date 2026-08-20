@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import {
   TrainingMaterialItem,
   Instructor,
@@ -19,20 +19,104 @@ import {
   PlayCircle,
   FileSpreadsheet,
   Check,
+  ChevronDown,
 } from 'lucide-react';
+
+// =========================================================================
+// Helper Component: Searchable Dropdown
+// =========================================================================
+const SearchableDropdown: React.FC<{
+  options: string[];
+  value: string;
+  onChange: (val: string) => void;
+  defaultLabel?: string;
+  placeholder?: string;
+  disabled?: boolean;
+}> = ({ options, value, onChange, defaultLabel = 'All Options', placeholder = 'Search...', disabled = false }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [search, setSearch] = useState('');
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const filteredOptions = useMemo(() => {
+    return options.filter((opt) => opt.toLowerCase().includes(search.toLowerCase()));
+  }, [options, search]);
+
+  return (
+    <div className="relative" ref={dropdownRef}>
+      <div 
+        className={`border rounded-xs px-2.5 py-1 text-xs w-48 sm:w-56 bg-white flex justify-between items-center h-[26px] ${disabled ? 'border-gray-200 bg-gray-50 text-gray-400 cursor-not-allowed' : 'border-gray-300 cursor-pointer text-gray-700'}`}
+        onClick={() => !disabled && setIsOpen(!isOpen)}
+      >
+        <span className="truncate">{value || defaultLabel}</span>
+        <ChevronDown className={`w-3.5 h-3.5 ${disabled ? 'text-gray-300' : 'text-gray-500'}`} />
+      </div>
+
+      {isOpen && !disabled && (
+        <div className="absolute z-50 top-full left-0 mt-1 w-48 sm:w-56 bg-white border border-gray-200 rounded-xs shadow-lg max-h-60 flex flex-col">
+          <div className="p-1.5 border-b border-gray-100">
+            <input
+              type="text"
+              className="w-full text-xs px-2 py-1.5 bg-gray-50 border border-gray-200 rounded-xs focus:outline-none"
+              placeholder={placeholder}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onClick={(e) => e.stopPropagation()}
+            />
+          </div>
+          <div className="overflow-y-auto">
+            <div 
+              className={`px-3 py-1.5 text-xs cursor-pointer hover:bg-gray-50 ${!value ? 'bg-blue-50/50 font-medium text-[#0054a6]' : 'text-gray-700'}`}
+              onClick={() => { onChange(''); setIsOpen(false); setSearch(''); }}
+            >
+              {defaultLabel}
+            </div>
+            {filteredOptions.length === 0 ? (
+              <div className="px-3 py-2 text-xs text-gray-500 text-center">No options found</div>
+            ) : (
+              filteredOptions.map((opt) => (
+                <div 
+                  key={opt}
+                  className={`px-3 py-1.5 text-xs cursor-pointer hover:bg-gray-50 truncate ${value === opt ? 'bg-blue-50/50 font-medium text-[#0054a6]' : 'text-gray-700'}`}
+                  onClick={() => { onChange(opt); setIsOpen(false); setSearch(''); }}
+                  title={opt}
+                >
+                  {opt}
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
 
 interface FranchiseeTrainingMaterialsViewProps {
   trainingMaterials: TrainingMaterialItem[];
   currentInstructor?: Instructor | null;
+  initialSelectedMaterialId?: string | null;
   onBackToDashboard?: () => void;
 }
 
 export const FranchiseeTrainingMaterialsView: React.FC<FranchiseeTrainingMaterialsViewProps> = ({
   trainingMaterials,
   currentInstructor,
+  initialSelectedMaterialId,
   onBackToDashboard,
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
+  const [selectedLevel, setSelectedLevel] = useState<string>('');
+  const [selectedSubject, setSelectedSubject] = useState<string>('');
   const [recordsPerPage, setRecordsPerPage] = useState<number>(10);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [selectedMaterial, setSelectedMaterial] = useState<TrainingMaterialItem | null>(null);
@@ -43,9 +127,50 @@ export const FranchiseeTrainingMaterialsView: React.FC<FranchiseeTrainingMateria
     videoUrl?: string;
   } | null>(null);
 
+  React.useEffect(() => {
+    if (initialSelectedMaterialId) {
+      const material = trainingMaterials.find(tm => tm.id === initialSelectedMaterialId);
+      if (material) {
+        setSelectedMaterial(material);
+      }
+    }
+  }, [initialSelectedMaterialId, trainingMaterials]);
+
+  const availableLevels = useMemo(() => {
+    const levels = new Set<string>();
+    trainingMaterials.forEach((tm) => {
+      if (tm.levelNames) {
+        tm.levelNames.forEach((l) => levels.add(l.trim()));
+      }
+    });
+    return Array.from(levels).sort((a, b) => a.localeCompare(b));
+  }, [trainingMaterials]);
+
+  const availableSubjects = useMemo(() => {
+    if (!selectedLevel) return [];
+    
+    const subjects = new Set<string>();
+    trainingMaterials.forEach((tm) => {
+      if (tm.levelNames && tm.levelNames.some((l) => l.trim() === selectedLevel)) {
+        if (tm.subjectNames) {
+          tm.subjectNames.forEach((s) => subjects.add(s.trim()));
+        }
+      }
+    });
+    return Array.from(subjects).sort((a, b) => a.localeCompare(b));
+  }, [trainingMaterials, selectedLevel]);
+
   // Filter training materials purely by search term
   const filteredMaterials = useMemo(() => {
     let list = trainingMaterials;
+
+    if (selectedLevel) {
+      list = list.filter((tm) => tm.levelNames?.some((l) => l.trim() === selectedLevel));
+    }
+
+    if (selectedSubject) {
+      list = list.filter((tm) => tm.subjectNames?.some((s) => s.trim() === selectedSubject));
+    }
 
     if (!searchTerm.trim()) return list;
     const term = searchTerm.toLowerCase();
@@ -60,7 +185,7 @@ export const FranchiseeTrainingMaterialsView: React.FC<FranchiseeTrainingMateria
 
       return nameMatch || classMatch || levelMatch || subjectMatch || topicMatch || descMatch;
     });
-  }, [trainingMaterials, searchTerm]);
+  }, [trainingMaterials, searchTerm, selectedLevel, selectedSubject]);
 
   // Pagination calculation
   const totalRecords = filteredMaterials.length;
@@ -464,21 +589,63 @@ export const FranchiseeTrainingMaterialsView: React.FC<FranchiseeTrainingMateria
           </div>
 
           {/* Search Box */}
-          <div className="flex items-center">
-            <input
-              type="text"
-              value={searchTerm}
-              onChange={(e) => handleSearchChange(e.target.value)}
-              placeholder="Search training materials..."
-              className="border border-gray-300 rounded-l-xs px-2.5 py-1 text-xs w-48 sm:w-64 focus:outline-none focus:border-gray-400"
+          <div className="flex flex-wrap items-center gap-2 mt-2 sm:mt-0">
+            <SearchableDropdown 
+              options={availableLevels} 
+              value={selectedLevel} 
+              onChange={(val) => {
+                setSelectedLevel(val);
+                setSelectedSubject('');
+                setCurrentPage(1);
+              }}
+              defaultLabel="All Levels"
+              placeholder="Search levels..."
             />
-            <button
-              onClick={() => {}}
-              className="bg-[#5c7567] hover:bg-[#4c6356] text-white px-2.5 py-1.5 rounded-r-xs transition-colors cursor-pointer flex items-center justify-center"
-              title="Search"
-            >
-              <Search className="w-3.5 h-3.5" />
-            </button>
+
+            <SearchableDropdown 
+              options={availableSubjects} 
+              value={selectedSubject} 
+              onChange={(val) => {
+                setSelectedSubject(val);
+                setCurrentPage(1);
+              }}
+              defaultLabel="All Subjects"
+              placeholder="Search subjects..."
+              disabled={!selectedLevel}
+            />
+
+            <div className="flex items-center">
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => handleSearchChange(e.target.value)}
+                placeholder="Search training materials..."
+                className="border border-gray-300 rounded-l-xs px-2.5 py-1 text-xs w-48 sm:w-64 focus:outline-none focus:border-gray-400"
+              />
+              {searchTerm && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchTerm('');
+                    setSelectedLevel('');
+                    setSelectedSubject('');
+                    setCurrentPage(1);
+                  }}
+                  className="text-[#0054a6] hover:underline text-xs font-semibold cursor-pointer inline-flex items-center gap-1 px-2"
+                  title="Clear search"
+                  style={{ zIndex: 10 }}
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+              <button
+                onClick={() => {}}
+                className="bg-[#5c7567] hover:bg-[#4c6356] text-white px-2.5 py-1.5 rounded-r-xs transition-colors cursor-pointer flex items-center justify-center relative"
+                title="Search"
+              >
+                <Search className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
 

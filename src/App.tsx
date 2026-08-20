@@ -244,6 +244,7 @@ export default function App() {
   }, [instructors, currentInstructor]);
   const [franchiseeView, setFranchiseeView] = useState<FranchiseeViewType>('dashboard');
   const [selectedFranchiseeLevelId, setSelectedFranchiseeLevelId] = useState<string | null>(null);
+  const [selectedFranchiseeTrainingMaterialId, setSelectedFranchiseeTrainingMaterialId] = useState<string | null>(null);
   const [isFranchiseeSidebarCollapsed, setIsFranchiseeSidebarCollapsed] = useState<boolean>(false);
 
   // Franchisee Portal Data & Curriculum Date Management
@@ -1756,7 +1757,10 @@ export default function App() {
                     setSelectedFranchiseeLevelId(null);
                   }
                 }}
-                onSelectTrainingMaterial={() => setFranchiseeView('training')}
+                onSelectTrainingMaterial={(material) => {
+                  setSelectedFranchiseeTrainingMaterialId(material.id);
+                  setFranchiseeView('training');
+                }}
                 onSelectLevel={(levelSummary) => {
                   const matchedLevel = franchiseeAssignedCurriculumLevels.find(
                     (lvl) =>
@@ -1795,7 +1799,11 @@ export default function App() {
                     : trainingMaterials
                 }
                 currentInstructor={currentInstructor}
-                onBackToDashboard={() => setFranchiseeView('dashboard')}
+                initialSelectedMaterialId={selectedFranchiseeTrainingMaterialId}
+                onBackToDashboard={() => {
+                  setFranchiseeView('dashboard');
+                  setSelectedFranchiseeTrainingMaterialId(null);
+                }}
               />
             )}
 
@@ -1822,7 +1830,11 @@ export default function App() {
                     : trainingMaterials
                 }
                 currentInstructor={currentInstructor}
-                onBackToDashboard={() => setFranchiseeView('dashboard')}
+                initialSelectedMaterialId={selectedFranchiseeTrainingMaterialId}
+                onBackToDashboard={() => {
+                  setFranchiseeView('dashboard');
+                  setSelectedFranchiseeTrainingMaterialId(null);
+                }}
               />
             )}
 
