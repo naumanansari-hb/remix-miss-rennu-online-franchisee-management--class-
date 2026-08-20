@@ -860,8 +860,6 @@ export const FranchiseeLevelsView: React.FC<{
                 e.stopPropagation();
                 setSelectedLevel(null);
                 setLessonSearchTerm('');
-                setSelectedSubject('');
-                setSelectedTopic('');
               }}
               className="text-gray-600 border border-gray-300 hover:bg-gray-100 text-xs font-medium flex items-center justify-center gap-1 cursor-pointer rounded-xs px-2.5 py-1.5 transition-colors ml-1"
             >
@@ -879,8 +877,6 @@ export const FranchiseeLevelsView: React.FC<{
               onClick={() => {
                 setSelectedLevel(null);
                 setLessonSearchTerm('');
-                setSelectedSubject('');
-                setSelectedTopic('');
               }}
               className="text-[#0054a6] hover:underline text-xs inline-flex items-center gap-1 cursor-pointer font-medium"
             >
@@ -1287,29 +1283,6 @@ export const FranchiseeLevelsView: React.FC<{
 
               {/* Search Box with dark greenish Search Button matching screenshot */}
               <div className="flex flex-wrap items-center gap-2 mt-2 sm:mt-0">
-                <SearchableDropdown 
-                  options={availableSubjects} 
-                  value={selectedSubject} 
-                  onChange={(val) => {
-                    setSelectedSubject(val);
-                    setSelectedTopic('');
-                    setCurrentPage(1);
-                  }}
-                  defaultLabel="All Subjects"
-                  placeholder="Search subjects..."
-                />
-
-                <SearchableDropdown 
-                  options={availableTopics} 
-                  value={selectedTopic} 
-                  onChange={(val) => {
-                    setSelectedTopic(val);
-                    setCurrentPage(1);
-                  }}
-                  defaultLabel="All Topics"
-                  placeholder="Search topics..."
-                  disabled={!selectedSubject}
-                />
 
                 <form
                   onSubmit={(e) => {
@@ -1387,8 +1360,6 @@ export const FranchiseeLevelsView: React.FC<{
                             onClick={() => {
                               setSelectedLevel(level);
                               setLessonSearchTerm('');
-                              setSelectedSubject('');
-                              setSelectedTopic('');
                             }}
                             className="text-[#0054a6] hover:underline text-[12.5px] font-normal text-left cursor-pointer transition-colors block"
                           >
