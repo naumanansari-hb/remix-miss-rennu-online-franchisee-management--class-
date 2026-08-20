@@ -234,7 +234,7 @@ export const FranchiseeInstructorsView: React.FC<FranchiseeInstructorsViewProps>
         <div className="bg-[#fef3c7] rounded-t-xs px-6 py-3.5 border-b border-[#fde68a] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
             <h1 className="text-base font-bold text-gray-900">Instructors Directory</h1>
-            <p className="text-xs text-gray-600">Manage instructors assigned to your franchisee</p>
+            <p className="text-xs text-gray-600">Manage instructors of your franchisee</p>
           </div>
           <button
             onClick={handleAddClick}
@@ -256,7 +256,7 @@ export const FranchiseeInstructorsView: React.FC<FranchiseeInstructorsViewProps>
               className="w-full pl-8 pr-3 py-1.5 bg-white border border-gray-300 rounded text-xs focus:ring-1 focus:ring-[#f4b400] focus:outline-none"
             />
           </div>
-          
+
           <div className="w-full sm:w-48 z-10">
             <MultiSelectDropdown
               options={levelOptions}
@@ -302,11 +302,10 @@ export const FranchiseeInstructorsView: React.FC<FranchiseeInstructorsViewProps>
                     <td className="py-3 px-4 text-gray-600">{instructor.phoneNumber || '—'}</td>
                     <td className="py-3 px-4">
                       <span
-                        className={`inline-block px-2 py-0.5 rounded text-[10.5px] font-semibold ${
-                          instructor.status === 'Active'
+                        className={`inline-block px-2 py-0.5 rounded text-[10.5px] font-semibold ${instructor.status === 'Active'
                             ? 'bg-green-100 text-green-800'
                             : 'bg-gray-100 text-gray-600'
-                        }`}
+                          }`}
                       >
                         {instructor.status}
                       </span>
