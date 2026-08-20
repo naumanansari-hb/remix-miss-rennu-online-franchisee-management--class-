@@ -68,6 +68,7 @@ import {
   FranchiseeContactView,
 } from './components/franchisee/views/FranchiseeSubViews';
 import { FranchiseeTrainingMaterialsView } from './components/franchisee/views/FranchiseeTrainingMaterialsView';
+import { FranchiseeInstructorsView } from './components/franchisee/views/FranchiseeInstructorsView';
 import { LevelListingView } from './components/views/LevelListingView';
 import { SubjectListingView } from './components/views/SubjectListingView';
 import { TopicListingView } from './components/views/TopicListingView';
@@ -1811,6 +1812,27 @@ export default function App() {
               <FranchiseeBlogsView
                 blogs={franchiseeBlogs}
                 onBackToDashboard={() => setFranchiseeView('dashboard')}
+              />
+            )}
+
+            {franchiseeView === 'instructors' && userRole !== 'instructor' && (
+              <FranchiseeInstructorsView
+                instructors={instructors.filter(
+                  (i) => i.franchiseId === currentFranchisee.id || i.franchiseName === currentFranchisee.centreName
+                )}
+                availableLevels={franchiseeAssignedCurriculumLevels}
+                onUpdateInstructor={(updated) => {
+                  setInstructors(prev => prev.map(i => i.id === updated.id ? updated : i));
+                }}
+                onAddInstructor={(newInst) => {
+                  const inst = {
+                    ...newInst,
+                    franchiseId: currentFranchisee.id,
+                    franchiseName: currentFranchisee.centreName,
+                    franchiseEmail: currentFranchisee.email,
+                  };
+                  setInstructors(prev => [...prev, inst]);
+                }}
               />
             )}
 

@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   FileText,
   Phone,
+  Users,
 } from 'lucide-react';
 import schoolDeskBg from '../../assets/images/school_desk_bg_1785942447145.jpg';
 
@@ -20,7 +21,8 @@ export type FranchiseeViewType =
   | 'students'
   | 'copyright'
   | 'terms'
-  | 'contact';
+  | 'contact'
+  | 'instructors';
 
 interface FranchiseeSidebarProps {
   currentView: FranchiseeViewType;
@@ -90,6 +92,11 @@ export const FranchiseeSidebar: React.FC<FranchiseeSidebarProps> = ({
           id: 'levels',
           label: 'Levels',
           icon: <Layers className="w-4 h-4 shrink-0" />,
+        },
+        {
+          id: 'instructors',
+          label: 'Instructors',
+          icon: <Users className="w-4 h-4 shrink-0" />,
         },
         {
           id: 'blogs',
